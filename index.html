@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bruna Donadio designs for how people learn: learning experience design, human-centered product design and learning science. Stanford Learning Design and Technology.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bruna Donadio">
+<meta property="og:description" content="Bruna Donadio designs for how people learn: learning experience design, human-centered product design and learning science. Stanford Learning Design and Technology.">
+<meta name="theme-color" content="#F8F5EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='24' cy='26' r='16' fill='%23EBC0C7'/%3E%3Ccircle cx='40' cy='26' r='16' fill='%23F1CB63' fill-opacity='.85'/%3E%3Ccircle cx='32' cy='40' r='16' fill='%23E87450' fill-opacity='.85'/%3E%3C/svg%3E">
+<title>Bruna Donadio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F4F2EC,#0F1012);
+  --card:light-dark(#FFFFFF,#18191C);
+  --card2:light-dark(#FBFAF7,#141518);
+  --ink:light-dark(#16171A,#EDEBE5);
+  --muted:light-dark(#5E6168,#A4A7AE);
+  --line:light-dark(rgba(22,23,26,.08),rgba(255,255,255,.08));
+  --grid:light-dark(rgba(22,23,26,.045),rgba(255,255,255,.04));
+  --accent:light-dark(#294CB7,#9FB3F5);
+  --cobalt:#294CB7;--coral:#E87450;--yellow:#F1CB63;--pink:#EBC0C7;--night:#16171A;--ivory:#F8F5EC;
+  --head:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px;
+  --gutL:max(4vw,16px,env(safe-area-inset-left,0px));
+  --gutR:max(4vw,16px,env(safe-area-inset-right,0px));
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.12);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:400}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-left:var(--gutL);padding-right:var(--gutR)}
+.skip{position:absolute;left:16px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;z-index:60;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gutR) 14px var(--gutL);pointer-events:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{pointer-events:auto;font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:24px;line-height:1;text-decoration:none;padding:10px 16px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill{pointer-events:auto;display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow);list-style:none;margin:0}
+.pill a{display:block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
+.pill a:hover{color:var(--ink)}
+.pill a[aria-current=true]{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + clamp(130px,16vw,190px));padding-bottom:clamp(48px,6vw,80px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(to bottom,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 95%);pointer-events:none}
+.glow{position:absolute;top:-28%;left:50%;width:min(1100px,140vw);height:620px;transform:translateX(-50%);background:radial-gradient(closest-side at 30% 50%,rgba(241,203,99,.55),transparent 75%),radial-gradient(closest-side at 62% 45%,rgba(232,116,80,.32),transparent 75%),radial-gradient(closest-side at 80% 60%,rgba(235,192,199,.5),transparent 75%);filter:blur(30px);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:end}
+.hero h1{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(3rem,7.6vw,6.8rem);line-height:.95;letter-spacing:-.04em}
+h1 em,h2 em{font-style:normal;font-weight:750;font-variation-settings:"wdth" 80;letter-spacing:-.005em;color:var(--accent)}.contact-card h2 em{color:#A9BCF7}
+.lede{margin-top:28px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;max-width:34em;color:var(--ink)}
+.meta{margin-top:18px;font-size:14.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;padding:0}
+.chips li{font-size:13.5px;font-weight:500;padding:7px 13px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.chips li i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:13px 20px;border-radius:999px;background:linear-gradient(#2A2C31,#121316);color:#fff;font-weight:500;font-size:15px;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px -6px rgba(0,0,0,.4);transition:transform .2s}
+.cta:hover{transform:translateY(-2px)}
+:root[data-theme=dark] .cta{background:linear-gradient(#F4F2EC,#D9D6CE);color:#16171A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cta{background:linear-gradient(#F4F2EC,#D9D6CE);color:#16171A}}
+.now{display:grid;gap:12px;justify-self:end;width:min(100%,360px)}
+.nowcard{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;transition:transform .25s}
+.nowcard:nth-child(1){transform:rotate(-1.6deg)}
+.nowcard:nth-child(2){transform:rotate(1.2deg);margin-left:28px}
+.nowcard:hover{transform:rotate(0) translateY(-3px)}
+.nowcard img,.nowcard .sw{width:88px;height:64px;border-radius:10px;object-fit:cover;object-position:left top}
+.nowcard small{display:block;font-size:12.5px;color:var(--muted)}
+.nowcard b{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+button.nowcard{all:unset;cursor:pointer;display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .25s}
+button.nowcard:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* section heads */
+.sec{padding-block:clamp(56px,7vw,104px)}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:clamp(24px,3vw,40px)}
+.sh h2{font-family:var(--head);font-variation-settings:"wdth" 75;font-weight:800;text-transform:uppercase;font-size:clamp(3rem,8vw,6.6rem);line-height:.86;letter-spacing:-.01em}
+.sh p{color:var(--muted);max-width:30em;font-size:15.5px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.tile{position:relative;grid-column:span 6;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.04),0 22px 40px -18px rgba(0,0,0,.25)}
+.t-lynce,.t-tinkery,.t-heist{grid-column:span 4}.t-lesson,.t-aurora{grid-column:span 6;order:2}
+.media{position:relative;margin:8px 8px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;aspect-ratio:16/10;background:var(--card2)}
+.media img{width:100%;height:100%;object-fit:cover;object-position:left top;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .media img{transform:scale(1.03)}
+.body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--accent);flex:none}
+.status i.live{background:var(--accent)}
+.body h3{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(24px,2vw,28px);line-height:1.05}
+.body .purpose{color:var(--muted);font-size:14.5px;line-height:1.5;max-width:38em}
+.acts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:auto;padding-top:4px}
+.open{all:unset;cursor:pointer;font-weight:500;font-size:14px;color:var(--accent);padding-block:8px}
+.open::after{content:"";position:absolute;inset:0;z-index:1}
+.open span,.ext span{display:inline-block;transition:transform .25s}
+.tile:hover .open span{transform:translateX(3px)}
+.open:focus-visible{outline:none}
+.tile:has(.open:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+.ext{position:relative;z-index:2;font-size:13.5px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);transition:border-color .2s}
+.ext:hover{border-color:var(--ink)}
+
+/* illustrated tiles */
+.art{position:relative;margin:8px 8px 0;border-radius:calc(var(--r) - 8px);overflow:hidden;aspect-ratio:21/9;display:grid;place-items:center}
+.art-lesson{background:linear-gradient(160deg,#F3D5DA,#EBC0C7)}
+.mini{width:46%;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 8px 20px -10px rgba(0,0,0,.25);color:#16171A}
+.mini small{display:block;font-size:11.5px;font-weight:600;color:#6b5a5e;margin-bottom:8px}
+.mini span{display:block;height:7px;border-radius:4px;background:#E9E2E3;margin-top:6px}
+.mini span:nth-of-type(2){width:80%}.mini span:nth-of-type(3){width:55%}
+.stack{display:grid;gap:6px;justify-items:center;width:100%;position:relative}
+.stack .mini:first-child{transform:rotate(-3deg) translateX(-14px)}
+.stack .mini:last-child{transform:rotate(2deg) translateX(14px)}
+.neq{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#16171A;color:#fff;display:grid;place-items:center;font-size:20px;z-index:2}
+.art-aurora{background:radial-gradient(120% 90% at 0% 100%,#E87450 0%,transparent 55%),linear-gradient(135deg,#F6DA8B,#F1CB63 55%,#EFB86A);place-items:start;padding:clamp(16px,2vw,24px);color:#16171A}
+.art-aurora .route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(28px,3.2vw,42px);line-height:1}
+.route i{font-style:normal;font-family:var(--sans);font-size:.4em;opacity:.6}
+.art-aurora p:last-child{align-self:end;font-size:14.5px;font-weight:500}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.4vw,18px)}
+.card{border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:clamp(22px,2.6vw,34px)}
+.c-story{grid-column:span 7;grid-row:span 2}
+.c-edu{grid-column:span 5}
+.c-ways{grid-column:span 5}
+.c-story .big{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(28px,3vw,40px);line-height:1.1;margin-bottom:24px}
+.c-story p + p{margin-top:1em}
+.c-story p:not(.big){color:var(--muted);max-width:40em}
+.card h3{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:14px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.c-edu li b{display:block;font-weight:600;font-size:15px}
+.c-edu li span{font-size:13.5px;color:var(--muted)}
+.c-edu .lang{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px}
+.c-ways li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.c-ways li i{width:28px;height:28px;border-radius:9px;display:block}
+.c-ways b{display:block;font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:22px;line-height:1.1}
+.c-ways span{font-size:14px;color:var(--muted)}
+
+/* research */
+.rcard{padding:clamp(8px,1.4vw,14px)}
+.rintro{padding:clamp(14px,2vw,22px) clamp(14px,2vw,22px) 18px;color:var(--muted);max-width:52em}
+.rlist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:7.5rem minmax(0,1fr) minmax(0,14rem);gap:6px 28px;padding:20px clamp(14px,2vw,22px);border-radius:14px;transition:background .2s}
+.rlist li:hover{background:var(--card2)}
+.rlist li + li{box-shadow:0 -1px 0 var(--line)}
+.rlist .when{font-size:13.5px;color:var(--muted);padding-top:4px}
+.rlist .t{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(20px,1.8vw,24px);line-height:1.2}
+.rlist .note{font-size:14.5px;color:var(--muted);margin-top:6px;max-width:44em}
+.rlist .st{font-size:13.5px;line-height:1.45;padding-top:4px}
+.rlist .st b{display:block;font-weight:600;color:var(--accent)}
+
+/* contact */
+.contact-card{position:relative;overflow:hidden;border-radius:calc(var(--r) + 6px);background:#121316;color:#F4F2EC;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.contact-card::before{content:"";position:absolute;right:-10%;top:-40%;width:70%;height:140%;background:radial-gradient(closest-side,rgba(232,116,80,.45),transparent 70%),radial-gradient(closest-side at 70% 70%,rgba(41,76,183,.5),transparent 70%);filter:blur(40px);pointer-events:none}
+.contact-card > *{position:relative}
+.contact-card h2{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(3.2rem,8.4vw,7.4rem);line-height:.92;letter-spacing:-.04em}
+.contact-card p{color:#B9BBC1;margin-top:18px;max-width:28em}
+.clinks{display:grid;gap:10px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.crow small{display:block;font-size:12.5px;color:#9A9DA4}
+.crow a{font-size:clamp(16px,1.5vw,19px);font-weight:500;text-decoration:none;overflow-wrap:anywhere}
+.crow a:hover{text-decoration:underline;text-underline-offset:4px}
+.copy{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:500;padding:8px 13px;border-radius:999px;background:#F4F2EC;color:#16171A}
+.copy:focus-visible{outline:2px solid #fff;outline-offset:2px}
+footer{padding:28px var(--gutR) calc(28px + env(safe-area-inset-bottom,0px)) var(--gutL);font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* dialog */
+dialog.cs{border:0;padding:0;width:min(920px,calc(100% - 32px));max-height:calc(100% - 40px);border-radius:28px;background:var(--card);color:var(--ink);overflow:auto;overscroll-behavior:contain;box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog.cs::backdrop{background:rgba(15,16,18,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog.cs[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.cs-x{position:sticky;top:0;height:0;display:flex;justify-content:flex-end;z-index:3}
+.close{all:unset;cursor:pointer;margin:14px 14px 0 0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line)}
+.close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cs-media{margin:12px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:var(--card2)}
+.cs-media img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.cs-media.art{display:grid;place-items:center;aspect-ratio:16/6;margin:12px}
+.cs-head{padding:clamp(16px,3vw,28px) clamp(20px,4vw,44px) 8px;display:grid;gap:12px}
+.cs-head h2{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:clamp(2.6rem,5.5vw,4.4rem);line-height:.95}
+.cs-head .kind{color:var(--muted);font-size:15px}
+.cs-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.cs-body{padding:8px clamp(20px,4vw,44px) clamp(24px,4vw,40px)}
+.cs-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px 36px;padding-block:22px;border-top:1px solid var(--line)}
+.cs-sec h3{font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:23px;line-height:1.15}
+.cs-sec p{color:var(--muted);max-width:38em}
+.cs-sec p + p{margin-top:.85em}
+.cs-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.cs-foot button{all:unset;cursor:pointer;font-size:14.5px;font-weight:500;padding:9px 15px;border-radius:999px;border:1px solid var(--line)}
+.cs-foot button:hover{border-color:var(--ink)}
+.cs-foot button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr}
+  .now{justify-self:start}
+  .t-lynce,.t-lesson,.t-tinkery,.t-heist{grid-column:span 6}
+  .t-aurora{grid-column:1/-1}
+  .c-story{grid-column:1/-1;grid-row:auto}
+  .c-edu,.c-ways{grid-column:span 6}
+  .rlist li{grid-template-columns:6rem minmax(0,1fr)}
+  .rlist .st{grid-column:2}
+  .contact-card{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  html{scroll-padding-top:24px}
+  .top{top:auto;bottom:0;padding:12px var(--gutR) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutL)}
+  .top .wrap{justify-content:center}
+  .brand{display:none}
+  .pill a{padding:10px 14px;font-size:14px}
+  .hero{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+  .mname{display:block!important;font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:24px;margin-bottom:36px}
+  .now{display:none}
+  .bento > .tile,.about-grid > .card{grid-column:1/-1}
+  .rlist li{grid-template-columns:1fr;gap:4px}
+  .rlist .st{grid-column:auto}
+  .cs-sec{grid-template-columns:1fr}
+  dialog.cs{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+.mname{display:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="root"><p style="padding:4rem max(4vw,16px);font:600 3rem/1 system-ui,sans-serif">Bruna Donadio<br>Designing for how people learn.</p></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+{
+/* =========================================================
+   CONTENT: edit everything the site says here.
+   ========================================================= */
+
+const SITE = {
+  name: "Bruna Donadio",
+  email: "brunad@stanford.edu",
+  linkedin: "https://www.linkedin.com/in/bruna-d-b89728353/",
+  linkedinLabel: "linkedin.com/in/bruna-d",
+  location: "Stanford, California",
+  resumeUrl: null, // e.g. "resume.pdf" once the PDF is in the same folder; a Resume row then appears in Contact
+};
+
+const NAV = [["work", "Work"], ["about", "About"], ["research", "Research"], ["contact", "Contact"]];
+
+const AREAS = [
+  ["Learning experience design", "var(--yellow)"],
+  ["Human-centered product design", "var(--coral)"],
+  ["Learning science", "var(--pink)"],
+];
+
+// image: screenshot in /images. art: "lesson" or "aurora" draws an illustration instead.
+// live: true shows a filled dot (in development / in use); false an open dot (completed).
+const PROJECTS = [
+  {
+    id: "lynce", name: "Lynce", tile: "t-lynce", image: "images/lynce.jpg",
+    alt: "Lynce Paths landing page: lessons that start with the learner, not only their level.",
+    kind: "Tutor-centered learning technology · Stanford LDT project",
+    status: "In development · since August 2025", live: true,
+    link: { href: "https://lynce-paths-platformzip.replit.app", label: "Explore the prototype" },
+    purpose: "Helps independent tutors plan English lessons for adults around each learner's goals, real-life situations and strengths, not only their level. Suggestions follow readable rules; no AI model analyzes learners.",
+    sections: [
+      ["Context and problem", [
+        "I started Lynce in August 2025, and it is now also my project in Stanford's Learning Design and Technology program. It began with a question close to my own tutoring practice: how can speaking practice fit each adult learner's goals, situations and confidence?",
+      ]],
+      ["Research and discovery", [
+        "I surveyed 61 current and 14 former adult English learners, ran a tutor questionnaire, and interviewed a teacher.",
+        "Most learners (51 of 60) said conversations with people helped them learn, and 37 of 60 named rigid methods with little adaptation as an obstacle. One tutor spent 25 minutes adapting materials for a single 45-minute lesson.",
+        "These findings shifted the focus from learners to independent tutors, who already personalize learning and carry the preparation it requires.",
+        "These are convenience samples with self-reported answers, so the numbers describe only these groups.",
+      ]],
+      ["My contribution and design decisions", [
+        "Tutors keep the pedagogical decisions. Every lesson suggestion shows why it was chosen (goal, situation, interests, level), so the tutor can agree or disagree.",
+        "Learners control their profile. Each section can be shared or hidden, and hidden sections never reach the tutor.",
+        "Every lesson ends in a communication task, rehearsed online and continued live with the tutor, because learners said conversation helped them most.",
+        "Learners choose when they receive feedback. Nine of 14 former students preferred feedback after speaking.",
+      ]],
+      ["Prototype", [
+        "I built and iterated Lynce Paths with AI-assisted development tools. It is a working prototype with separate tutor and learner views, learner onboarding, lesson suggestions with their reasons, adaptation controls, and a lesson plan tutors can copy into Google Docs or Canvas. The demo uses fictional learners.",
+      ]],
+      ["Next steps", [
+        "Lynce Paths is an exploratory research prototype, not a validated instructional intervention. A pilot evaluation is the next step.",
+      ]],
+    ],
+  },
+  {
+    id: "lesson-study", name: "Lesson Usability Study", tile: "t-lesson", art: "lesson",
+    kind: "Learning tool evaluation and user testing · Stanford EDUC 281",
+    status: "Completed · December 2026", live: false,
+    purpose: "A learning sciences evaluation of a digital English platform, with user testing across four Brazilian learners. Many difficulties came from the interface, not the language.",
+    sections: [
+      ["Context and problem", [
+        "For a Stanford course on analyzing digital learning tools (EDUC 281), I evaluated a subscription platform of English teaching materials from the perspective of Brazilian adolescents and adults learning English. I analyzed three interactive lessons, used both in teacher-led online classes and as independent assigned practice.",
+        "The central question: does the design help learners move from understanding new language to using it on their own, in a new context?",
+      ]],
+      ["Research and discovery", [
+        "I ran three formative user-testing sessions with four Brazilian learners aged 14 to 30, under different conditions: a think-aloud with a returning adult learner, a teacher-mediated lesson with two adolescents, and an independent assigned lesson with a first-time adult user.",
+        "I combined the sessions with the platform's documentation, teacher-dashboard data, an independent public review and learning sciences research, and rated the tool against four criteria: use of technology, understanding of the content, benefit to the learner, and inclusion.",
+      ]],
+      ["Findings", [
+        "Many difficulties were about the interface, not the English. One learner took the worked examples for the exercise itself and skipped the main reading because it looked like a quotation. When reading the screen competes with the language, a wrong answer may reflect navigation rather than knowledge.",
+        "Recognizing a word is not the same as using it. The automated grader gave full credit for \"posting\" when the answer was \"post\", without telling the learner whether it assessed meaning or form.",
+        "Scores mixed different things. The lesson total combined completed reading tasks with comprehension and speaking, and the speaking score was based on a transcript, with no criterion-level subscores.",
+        "The response format affected whether learners spoke. A learner who had skipped recorded speaking tasks before explained his ideas in English once he could speak live instead.",
+      ]],
+      ["Recommendations", [
+        "In priority order: visually separate goals, examples and instructions, and add a short lesson map; offer hints, captions and replay at the point of need; build a gradual path from notes and rehearsal to speaking and revision; and make automated feedback say what it assesses, with subscores and a summary of next steps.",
+        "Each recommendation comes with a metric to test. I also wrote a logic model linking the design changes to learning outcomes, with transfer tasks that check what learners can do in a new context before a lesson, right after it, and one to two weeks later.",
+      ]],
+      ["Limitations", [
+        "Four participants under three different conditions support formative design judgments, not claims about the platform's effectiveness or about age differences. The teacher's support in two sessions also means those results cannot be attributed to the platform alone.",
+      ]],
+    ],
+  },
+  {
+    id: "ai-tinkery", name: "AI Tinkery", tile: "t-tinkery", image: "images/ai-tinkery.jpg",
+    alt: "AI Tinkery workshop request page with an example one-page workshop overview.",
+    kind: "Workshop request system · Stanford Accelerator for Learning",
+    status: "In use by the AI Tinkery team", live: true,
+    link: { href: "https://ai-tinkery-workshop-onboarding.replit.app/", label: "See the request flow" },
+    purpose: "A workshop request system the AI Tinkery team now uses. Departments describe their goals once, in writing, and get back a one-page workshop overview.",
+    sections: [
+      ["Context", [
+        "The AI Tinkery is a space in the Stanford Accelerator for Learning where students and educators explore generative AI hands-on. As a mentor since October 2026, I facilitate hands-on exploration, test and compare AI platforms, and contribute to workshops.",
+        "Departments that want a tailored workshop need a simple way to explain their goals, tools and constraints. Facilitators need enough information to design for the actual group.",
+      ]],
+      ["Design decisions", [
+        "Backward design. The request starts with the team's goal, a few real work tasks and what people should leave with. Learning objectives and activities follow from those answers.",
+        "No scheduling calls. The requester fills in one short form at their own pace and can save progress and come back.",
+        "Participants have a voice. A short anonymous survey shows where the group is, so the workshop fits the people in the room.",
+        "Boundaries come first. The form asks about sensitive data and tools the team cannot use before any activity is chosen.",
+      ]],
+      ["The system", [
+        "The AI Tinkery team now uses the system. It supports facilitator sign-in and requests with up to three preferred dates.",
+        "It covers the request form, the participant survey link and a one-page workshop overview with objectives, agenda and timing. Activities come from the Tinkery's activity library, organized around understanding, shaping and evaluating AI, with starter and stretch versions for groups with mixed experience.",
+      ]],
+    ],
+  },
+  {
+    id: "memory-heist", name: "Memory Heist", tile: "t-heist", image: "images/memory-heist.jpg",
+    alt: "Memory Heist landing page: a cooperative memory mystery with recovered security footage.",
+    kind: "Cooperative memory game",
+    status: "Prototype · 2026", live: false,
+    link: { href: "https://merry-malabi-d3f062.netlify.app/", label: "Play the game" },
+    purpose: "A cooperative mystery for 2 to 6 players. Each player studies private security footage, then the group shares memories to catch a diamond thief.",
+    sections: [
+      ["Context", [
+        "Memory Heist is a game I developed during a design challenge in 2026. It is a cooperative memory mystery for 2 to 6 players that takes about eight minutes and needs no login.",
+      ]],
+      ["How it works", [
+        "Each player watches a few seconds of footage from one camera, alone. The group then compares what they saw, connects the pieces no single player has, and reconstructs the evidence to name the thief.",
+      ]],
+      ["Design decisions", [
+        "The hardest part was keeping everyone synchronized while protecting private evidence. Players move through the game together, but no one can see another player's footage.",
+        "Designing the clues and the museum-security aesthetic was the part I enjoyed most.",
+      ]],
+      ["What I learned", [
+        "A shared experience depends on reliable shared state and clear feedback. Players need to trust what the game shows them and understand what just happened.",
+      ]],
+      ["Next steps", [
+        "New cases, randomized clues, accessibility options and more playtesting.",
+      ]],
+    ],
+  },
+  {
+    id: "aurora", name: "Aurora Immersion", tile: "t-aurora", art: "aurora",
+    kind: "Immersive learning experience",
+    status: "Completed · January 2024", live: false,
+    purpose: "A learning experience I designed for four English learners. Instead of simulating real situations in a classroom, the program used real ones: travel, tours and everyday interactions became the setting for real language use.",
+    sections: [
+      ["Context and problem", [
+        "A classroom can only simulate the situations in which learners actually need a language. In January 2024, I designed and coordinated Aurora Immersion, a learning experience for four students travelling through Denmark, Norway and Iceland.",
+      ]],
+      ["Learning design approach", [
+        "English practice was built into the trip itself. Tours, travel and everyday interactions became contexts for using the language with a real purpose, so practice happened in authentic situations rather than in exercises.",
+        "The design follows the same principle as my one-to-one tutoring: start from what learners need to do with the language, then create the conditions for them to do it.",
+      ]],
+      ["Earlier work", [
+        "The program built on a customized exchange I planned in Denmark in August 2023: an individual immersion experience that included enrollment in a local school and extracurricular activities for authentic language practice.",
+      ]],
+    ],
+  },
+];
+
+const RESEARCH_INTRO = "My research looks at attention, cognitive flexibility and motivation in learning, mostly in mathematics, through the NeuroMATH Research Group and my M.Sc. in Neuroscience and Behavior at the University of São Paulo.";
+
+const RESEARCH = [
+  { when: "In progress", title: "Neurodidactic Analysis of Selective Attention: A Study of Digital Task Design in Learning Trigonometric Ratios in a Right Triangle",
+    note: null, status: "M.Sc. dissertation · expected 2027", venue: "University of São Paulo" },
+  { when: "2026", title: "Attentional Processes in the Design of Mathematics Learning Apps: An Analysis of Digital Platforms",
+    note: "Analyzes five mathematics learning apps using frameworks from cognitive neuroscience and didactics.",
+    status: "Manuscript · revision submitted", venue: "RECEM" },
+  { when: "2025", title: "Neurodidactic Analysis of Verbal Arithmetic Tasks: Contrasts in Dorsolateral Prefrontal Cortex Activation and Cognitive Flexibility in National and International Materials",
+    note: null, status: "Manuscript · revision submitted", venue: "Revista Neurociências e Comportamento, USP" },
+  { when: "June 2025", title: "Cognitive Performance Over Time: A Pilot Study Using Cogniscan",
+    note: "Preliminary findings on cognitive performance dynamics. I also co-authored validation work on Cogniscan, a computerized cognitive assessment tool, in a Brazilian sample.",
+    status: "Poster presentation", venue: "FENS Regional Meeting" },
+  { when: "2025", title: "Personality, Attention, and Mathematical Learning: A Multidimensional Analysis",
+    note: "As a research assistant (January to July 2025), I contributed to literature reviews, study design, ethics submissions and protocols, and to instruments assessing selective attention and motivation in mathematical tasks.",
+    status: "Research project", venue: "NeuroMATH Research Group" },
+  { when: "Forthcoming", title: "Neuromodulation: What is it? How does it occur? and Neuromodulation: Can it be applied to education?",
+    note: "Co-author of chapters 14 and 15 in Neuroscience and Education: Epistemologies, Evidence, and Innovations on How the Brain Learns Mathematics and Related Areas.",
+    status: "Book chapters · forthcoming", venue: "Mathematics Education Collection" },
+  { when: "June 2025", title: "FENS Early Career Training Programme",
+    note: "One of ten participants selected worldwide for hands-on EEG-fMRI training at Oslo University Hospital.",
+    status: "Training award", venue: "Federation of European Neuroscience Societies" },
+];
+
+/* =========================================================
+   COMPONENTS
+   ========================================================= */
+const { useState, useEffect, useRef } = React;
+const html = htm.bind(React.createElement);
+
+function Top({ active }) {
+  return html`<div class="top"><div class="wrap">
+    <a class="brand" href="#top">${SITE.name}</a>
+    <nav aria-label="Main"><ul class="pill">
+      ${NAV.map(([id, label]) => html`<li key=${id}><a href=${"#" + id} aria-current=${active === id ? "true" : undefined}>${label}</a></li>`)}
+    </ul></nav>
+  </div></div>`;
+}
+
+function Hero({ onOpen }) {
+  const lynce = PROJECTS[0], tink = PROJECTS.find(p => p.id === "ai-tinkery");
+  return html`<header class="band hero" id="top">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <p class="mname">${SITE.name}</p>
+        <h1>Designing for<br /><em>how people learn.</em></h1>
+        <p class="lede">I'm ${SITE.name}. I'm interested in how adults acquire knowledge, develop skills, understand complex information, and navigate unfamiliar systems, and how thoughtful design can support these processes.</p>
+        <p class="meta">Learning Design and Technology at Stanford · Neuroscience and Behavior at the University of São Paulo</p>
+        <ul class="chips" aria-label="Areas of work">
+          ${AREAS.map(([t, c]) => html`<li key=${t}><i style=${{ background: c }} aria-hidden="true"></i>${t}</li>`)}
+        </ul>
+        <a class="cta" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="now" aria-label="Currently">
+        <button class="nowcard" onClick=${e => onOpen(lynce.id, e.currentTarget)}>
+          <img src=${lynce.image} alt="" />
+          <span><small>Now building</small><b>Lynce Paths, a planning tool for tutors of adult learners</b></span>
+        </button>
+        <button class="nowcard" onClick=${e => onOpen(tink.id, e.currentTarget)}>
+          <img src=${tink.image} alt="" />
+          <span><small>Mentor since October 2026</small><b>AI Tinkery, Stanford Accelerator for Learning</b></span>
+        </button>
+      </div>
+    </div>
+  </header>`;
+}
+
+function Status({ p }) {
+  return html`<p class="status"><i class=${p.live ? "live" : ""} aria-hidden="true"></i>${p.status}</p>`;
+}
+
+function Art({ kind, big }) {
+  if (kind === "lesson") return html`<div class=${"art art-lesson" + (big ? " cs-media" : "")} aria-hidden="true">
+    <div class="stack">
+      <div class="mini"><small>Worked example</small><span></span><span></span><span></span></div>
+      <div class="neq">≠</div>
+      <div class="mini"><small>Your task</small><span></span><span></span><span></span></div>
+    </div>
+  </div>`;
+  return html`<div class=${"art art-aurora" + (big ? " cs-media" : "")} aria-hidden="true">
+    <p class="route">Denmark <i>→</i> Norway <i>→</i> Iceland</p>
+    <p>Four learners · January 2024</p>
+  </div>`;
+}
+
+function Ext({ link }) {
+  return html`<a class="ext" href=${link.href} target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
+}
+
+function Tile({ p, onOpen }) {
+  return html`<article class=${"tile " + p.tile} aria-labelledby=${"t-" + p.id}>
+    ${p.image
+      ? html`<div class="media"><img src=${p.image} alt=${p.alt} loading="lazy" /></div>`
+      : html`<${Art} kind=${p.art} />`}
+    <div class="body">
+      <h3 id=${"t-" + p.id}>${p.name}</h3>
+      <p class="purpose">${p.purpose}</p>
+      <div class="acts">
+        <button class="open" onClick=${e => onOpen(p.id, e.currentTarget)} aria-label=${"Read the " + p.name + " case study"}>Read the case study <span aria-hidden="true">→</span></button>
+        ${p.link && html`<${Ext} link=${p.link} />`}
+      </div>
+    </div>
+  </article>`;
+}
+
+function Work({ onOpen }) {
+  return html`<section class="band sec" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="sh">
+        <h2 id="work-title">Selected work</h2>
+        <p>Learning products, research and experience design. Each project opens into a short case study.</p>
+      </div>
+      <div class="bento">${PROJECTS.map(p => html`<${Tile} key=${p.id} p=${p} onOpen=${onOpen} />`)}</div>
+    </div>
+  </section>`;
+}
+
+function CaseStudy({ id, onClose, onGo }) {
+  const ref = useRef(null);
+  const i = PROJECTS.findIndex(p => p.id === id);
+  const p = PROJECTS[i];
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (p && !d.open) d.showModal();
+    if (!p && d.open) d.close();
+    if (p) d.scrollTop = 0;
+    document.documentElement.style.overflow = p ? "hidden" : "";
+  }, [id]);
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  return html`<dialog class="cs" ref=${ref} aria-labelledby="cs-title" onClose=${onClose}
+      onClick=${e => { if (e.target === ref.current) ref.current.close(); }}>
+    ${p && html`<div>
+      <div class="cs-x"><button class="close" onClick=${() => ref.current.close()} aria-label="Close case study">×</button></div>
+      ${p.image ? html`<div class="cs-media"><img src=${p.image} alt=${p.alt} /></div>` : html`<${Art} kind=${p.art} big=${true} />`}
+      <div class="cs-head">
+        <span class="kind">${p.kind}</span>
+        <h2 id="cs-title">${p.name}</h2>
+        <div class="cs-meta"><${Status} p=${p} />${p.link && html`<${Ext} link=${p.link} />`}</div>
+      </div>
+      <div class="cs-body">
+        ${p.sections.map(([h, paras]) => html`<section class="cs-sec" key=${h}>
+          <h3>${h}</h3>
+          <div>${paras.map((t, k) => html`<p key=${k}>${t}</p>`)}</div>
+        </section>`)}
+        <div class="cs-foot">
+          <button onClick=${() => onGo(prev.id)}>← ${prev.name}</button>
+          <button onClick=${() => onGo(next.id)}>${next.name} →</button>
+        </div>
+      </div>
+    </div>`}
+  </dialog>`;
+}
+
+function About() {
+  return html`<section class="band sec" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="sh"><h2 id="about-title">About</h2></div>
+      <div class="about-grid">
+        <div class="card c-story">
+          <p class="big">My work starts from questions about learning: how attention works, why some explanations are easier to follow than others, and what people need when a system is new to them.</p>
+          <p>I'm a master's student in Learning Design and Technology at Stanford's Graduate School of Education. Alongside it, I'm completing an M.Sc. in Neuroscience and Behavior at the University of São Paulo, where my dissertation studies selective attention in the design of digital tasks for learning trigonometry.</p>
+          <p>Since 2020, I've designed personalized English learning experiences for adults, one learner at a time. I build curricula around each person's goals and adapt activities and feedback as I learn what they need. That practice is where many of my design questions come from.</p>
+          <p>At the AI Tinkery, part of the Stanford Accelerator for Learning, I help students and educators explore generative AI tools hands-on.</p>
+          <p>Before this, I studied law and worked at a law firm, drafting contracts and legal filings and supporting privacy policies under Brazil's data protection law. That work made me pay attention to how people deal with dense, high-stakes information.</p>
+        </div>
+        <div class="card c-edu">
+          <h3>Education</h3>
+          <ul>
+            <li><b>M.S., Learning Design and Technology</b><span>Stanford University · expected 2027 · Lemann Fellow</span></li>
+            <li><b>M.Sc., Neuroscience and Behavior</b><span>University of São Paulo · since 2025</span></li>
+            <li><b>Bachelor of Laws</b><span>ESAMC University, Brazil · 2017 to 2021</span></li>
+          </ul>
+          <p class="lang">Portuguese (native) · English (C1) · Danish (basic)</p>
+        </div>
+        <div class="card c-ways">
+          <h3>How I work</h3>
+          <ul>
+            <li><i style=${{ background: "var(--yellow)" }}></i><div><b>Understand people first</b><span>Needfinding before solutions. In Lynce, it changed who the product was for.</span></div></li>
+            <li><i style=${{ background: "var(--coral)" }}></i><div><b>Apply learning science</b><span>Attention, memory and cognitive load shape how I structure information and tasks.</span></div></li>
+            <li><i style=${{ background: "var(--pink)" }}></i><div><b>Pay attention to first contact</b><span>A new language, a legal document, an AI tool: I look at what people need when something is unfamiliar.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function Research() {
+  return html`<section class="band sec" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="sh"><h2 id="research-title">Research</h2></div>
+      <div class="card rcard">
+        <p class="rintro">${RESEARCH_INTRO}</p>
+        <ol class="rlist">
+          ${RESEARCH.map((r, k) => html`<li key=${k}>
+            <span class="when">${r.when}</span>
+            <div><p class="t">${r.title}</p>${r.note && html`<p class="note">${r.note}</p>`}</div>
+            <p class="st"><b>${r.status}</b>${r.venue}</p>
+          </li>`)}
+        </ol>
+      </div>
+    </div>
+  </section>`;
+}
+
+function Contact() {
+  const [copied, setCopied] = useState("");
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(SITE.email); setCopied("Copied"); }
+    catch (e) { setCopied("Select to copy"); }
+    setTimeout(() => setCopied(""), 2200);
+  };
+  return html`<section class="band sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2 id="contact-title">Let's <em>connect.</em></h2>
+          <p>I'm interested in conversations about learning, research and product design. Based in ${SITE.location}.</p>
+        </div>
+        <div class="clinks">
+          <div class="crow"><div><small>Email</small><a href=${"mailto:" + SITE.email}>${SITE.email}</a></div>
+            <button class="copy" onClick=${copy} aria-live="polite">${copied || "Copy"}</button></div>
+          <div class="crow"><div><small>LinkedIn</small><a href=${SITE.linkedin} target="_blank" rel="noopener">${SITE.linkedinLabel}</a></div></div>
+          ${SITE.resumeUrl && html`<div class="crow"><div><small>Resume</small><a href=${SITE.resumeUrl} target="_blank" rel="noopener">Download (PDF)</a></div></div>`}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function App() {
+  const [active, setActive] = useState(null);
+  const [open, setOpen] = useState(null);
+  const lastTrigger = useRef(null);
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = innerHeight * 0.4;
+      let cur = null;
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) cur = id;
+      }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = NAV[NAV.length - 1][0];
+      setActive(cur);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); };
+  }, []);
+
+  useEffect(() => {
+    const fromHash = () => { const h = location.hash.slice(1); if (PROJECTS.some(p => p.id === h)) setOpen(h); };
+    fromHash();
+    addEventListener("hashchange", fromHash);
+    return () => removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const setHash = h => { try { history.replaceState(null, "", "#" + h); } catch (e) {} };
+  const openCase = (id, trigger) => { lastTrigger.current = trigger || null; setOpen(id); setHash(id); };
+  const goCase = id => { setOpen(id); setHash(id); };
+  const closeCase = () => {
+    setOpen(null); setHash("work");
+    const t = lastTrigger.current;
+    if (t) setTimeout(() => t.focus({ preventScroll: true }), 0);
+  };
+
+  return html`<${React.Fragment}>
+    <a class="skip" href="#work">Skip to selected work</a>
+    <${Top} active=${active} />
+    <main>
+      <${Hero} onOpen=${openCase} />
+      <${Work} onOpen=${openCase} />
+      <${About} />
+      <${Research} />
+      <${Contact} />
+    </main>
+    <footer><div class="wrap"><span>© 2026 ${SITE.name}</span><a href="#top">Back to top ↑</a></div></footer>
+    <${CaseStudy} id=${open} onClose=${closeCase} onGo=${goCase} />
+  </${React.Fragment}>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+}
+</script>
+</body>
+</html>
