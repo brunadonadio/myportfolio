@@ -56,6 +56,12 @@ img{display:block;max-width:100%}
 .pill a{display:block;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
 .pill a:hover{color:var(--ink)}
 .pill a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.right{display:flex;align-items:center;gap:8px}
+.langsw{pointer-events:auto;display:flex;gap:2px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.langsw button{all:unset;cursor:pointer;padding:9px 11px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--muted);transition:background .2s,color .2s}
+.langsw button:hover{color:var(--ink)}
+.langsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.langsw button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* hero */
 .hero{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + clamp(130px,16vw,190px));padding-bottom:clamp(48px,6vw,80px);overflow:hidden}
@@ -222,6 +228,8 @@ dialog.cs[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
   .top{top:auto;bottom:0;padding:12px var(--gutR) calc(12px + env(safe-area-inset-bottom,0px)) var(--gutL)}
   .top .wrap{justify-content:center}
   .brand{display:none}
+  .langsw{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:var(--gutR);padding:4px}
+  .langsw button{padding:7px 10px}
   .pill a{padding:10px 14px;font-size:14px}
   .hero{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
   .mname{display:block!important;font-family:var(--head);font-weight:600;letter-spacing:-.025em;font-size:24px;margin-bottom:36px}
@@ -250,6 +258,8 @@ dialog.cs[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 {
 /* =========================================================
    CONTENT: edit everything the site says here.
+   SITE and PROJECTS hold what is the same in both languages.
+   TEXT.en and TEXT.pt hold the words. Keep the same keys in both.
    ========================================================= */
 
 const SITE = {
@@ -257,213 +267,487 @@ const SITE = {
   email: "brunad@stanford.edu",
   linkedin: "https://www.linkedin.com/in/bruna-d-b89728353/",
   linkedinLabel: "linkedin.com/in/bruna-d",
-  location: "Stanford, California",
   resumeUrl: null, // e.g. "resume.pdf" once the PDF is in the same folder; a Resume row then appears in Contact
 };
-
-const NAV = [["work", "Work"], ["about", "About"], ["research", "Research"], ["contact", "Contact"]];
-
-const AREAS = [
-  ["Learning experience design", "var(--yellow)"],
-  ["Human-centered product design", "var(--coral)"],
-  ["Learning science", "var(--pink)"],
-];
 
 // image: screenshot in /images. art: "lesson" or "aurora" draws an illustration instead.
 // live: true shows a filled dot (in development / in use); false an open dot (completed).
 const PROJECTS = [
-  {
-    id: "lynce", name: "Lynce", tile: "t-lynce", image: "images/lynce.jpg",
-    alt: "Lynce Paths landing page: lessons that start with the learner, not only their level.",
-    kind: "Tutor-centered learning technology · Stanford LDT project",
-    status: "In development · since August 2025", live: true,
-    link: { href: "https://lynce-paths-platformzip.replit.app", label: "Explore the prototype" },
-    purpose: "Helps independent tutors plan English lessons for adults around each learner's goals, real-life situations and strengths, not only their level. Suggestions follow readable rules; no AI model analyzes learners.",
-    sections: [
-      ["Context and problem", [
-        "I started Lynce in August 2025, and it is now also my project in Stanford's Learning Design and Technology program. It began with a question close to my own tutoring practice: how can speaking practice fit each adult learner's goals, situations and confidence?",
-      ]],
-      ["Research and discovery", [
-        "I surveyed 61 current and 14 former adult English learners, ran a tutor questionnaire, and interviewed a teacher.",
-        "Most learners (51 of 60) said conversations with people helped them learn, and 37 of 60 named rigid methods with little adaptation as an obstacle. One tutor spent 25 minutes adapting materials for a single 45-minute lesson.",
-        "These findings shifted the focus from learners to independent tutors, who already personalize learning and carry the preparation it requires.",
-        "These are convenience samples with self-reported answers, so the numbers describe only these groups.",
-      ]],
-      ["My contribution and design decisions", [
-        "Tutors keep the pedagogical decisions. Every lesson suggestion shows why it was chosen (goal, situation, interests, level), so the tutor can agree or disagree.",
-        "Learners control their profile. Each section can be shared or hidden, and hidden sections never reach the tutor.",
-        "Every lesson ends in a communication task, rehearsed online and continued live with the tutor, because learners said conversation helped them most.",
-        "Learners choose when they receive feedback. Nine of 14 former students preferred feedback after speaking.",
-      ]],
-      ["Prototype", [
-        "I built and iterated Lynce Paths with AI-assisted development tools. It is a working prototype with separate tutor and learner views, learner onboarding, lesson suggestions with their reasons, adaptation controls, and a lesson plan tutors can copy into Google Docs or Canvas. The demo uses fictional learners.",
-      ]],
-      ["Next steps", [
-        "Lynce Paths is an exploratory research prototype, not a validated instructional intervention. A pilot evaluation is the next step.",
-      ]],
-    ],
-  },
-  {
-    id: "lesson-study", name: "Lesson Usability Study", tile: "t-lesson", art: "lesson",
-    kind: "Learning tool evaluation and user testing · Stanford EDUC 281",
-    status: "Completed · December 2026", live: false,
-    purpose: "A learning sciences evaluation of a digital English platform, with user testing across four Brazilian learners. Many difficulties came from the interface, not the language.",
-    sections: [
-      ["Context and problem", [
-        "For a Stanford course on analyzing digital learning tools (EDUC 281), I evaluated a subscription platform of English teaching materials from the perspective of Brazilian adolescents and adults learning English. I analyzed three interactive lessons, used both in teacher-led online classes and as independent assigned practice.",
-        "The central question: does the design help learners move from understanding new language to using it on their own, in a new context?",
-      ]],
-      ["Research and discovery", [
-        "I ran three formative user-testing sessions with four Brazilian learners aged 14 to 30, under different conditions: a think-aloud with a returning adult learner, a teacher-mediated lesson with two adolescents, and an independent assigned lesson with a first-time adult user.",
-        "I combined the sessions with the platform's documentation, teacher-dashboard data, an independent public review and learning sciences research, and rated the tool against four criteria: use of technology, understanding of the content, benefit to the learner, and inclusion.",
-      ]],
-      ["Findings", [
-        "Many difficulties were about the interface, not the English. One learner took the worked examples for the exercise itself and skipped the main reading because it looked like a quotation. When reading the screen competes with the language, a wrong answer may reflect navigation rather than knowledge.",
-        "Recognizing a word is not the same as using it. The automated grader gave full credit for \"posting\" when the answer was \"post\", without telling the learner whether it assessed meaning or form.",
-        "Scores mixed different things. The lesson total combined completed reading tasks with comprehension and speaking, and the speaking score was based on a transcript, with no criterion-level subscores.",
-        "The response format affected whether learners spoke. A learner who had skipped recorded speaking tasks before explained his ideas in English once he could speak live instead.",
-      ]],
-      ["Recommendations", [
-        "In priority order: visually separate goals, examples and instructions, and add a short lesson map; offer hints, captions and replay at the point of need; build a gradual path from notes and rehearsal to speaking and revision; and make automated feedback say what it assesses, with subscores and a summary of next steps.",
-        "Each recommendation comes with a metric to test. I also wrote a logic model linking the design changes to learning outcomes, with transfer tasks that check what learners can do in a new context before a lesson, right after it, and one to two weeks later.",
-      ]],
-      ["Limitations", [
-        "Four participants under three different conditions support formative design judgments, not claims about the platform's effectiveness or about age differences. The teacher's support in two sessions also means those results cannot be attributed to the platform alone.",
-      ]],
-    ],
-  },
-  {
-    id: "ai-tinkery", name: "AI Tinkery", tile: "t-tinkery", image: "images/ai-tinkery.jpg",
-    alt: "AI Tinkery workshop request page with an example one-page workshop overview.",
-    kind: "Workshop request system · Stanford Accelerator for Learning",
-    status: "In use by the AI Tinkery team", live: true,
-    link: { href: "https://ai-tinkery-workshop-onboarding.replit.app/", label: "See the request flow" },
-    purpose: "A workshop request system the AI Tinkery team now uses. Departments describe their goals once, in writing, and get back a one-page workshop overview.",
-    sections: [
-      ["Context", [
-        "The AI Tinkery is a space in the Stanford Accelerator for Learning where students and educators explore generative AI hands-on. As a mentor since October 2026, I facilitate hands-on exploration, test and compare AI platforms, and contribute to workshops.",
-        "Departments that want a tailored workshop need a simple way to explain their goals, tools and constraints. Facilitators need enough information to design for the actual group.",
-      ]],
-      ["Design decisions", [
-        "Backward design. The request starts with the team's goal, a few real work tasks and what people should leave with. Learning objectives and activities follow from those answers.",
-        "No scheduling calls. The requester fills in one short form at their own pace and can save progress and come back.",
-        "Participants have a voice. A short anonymous survey shows where the group is, so the workshop fits the people in the room.",
-        "Boundaries come first. The form asks about sensitive data and tools the team cannot use before any activity is chosen.",
-      ]],
-      ["The system", [
-        "The AI Tinkery team now uses the system. It supports facilitator sign-in and requests with up to three preferred dates.",
-        "It covers the request form, the participant survey link and a one-page workshop overview with objectives, agenda and timing. Activities come from the Tinkery's activity library, organized around understanding, shaping and evaluating AI, with starter and stretch versions for groups with mixed experience.",
-      ]],
-    ],
-  },
-  {
-    id: "memory-heist", name: "Memory Heist", tile: "t-heist", image: "images/memory-heist.jpg",
-    alt: "Memory Heist landing page: a cooperative memory mystery with recovered security footage.",
-    kind: "Cooperative memory game",
-    status: "Prototype · 2026", live: false,
-    link: { href: "https://merry-malabi-d3f062.netlify.app/", label: "Play the game" },
-    purpose: "A cooperative mystery for 2 to 6 players. Each player studies private security footage, then the group shares memories to catch a diamond thief.",
-    sections: [
-      ["Context", [
-        "Memory Heist is a game I developed during a design challenge in 2026. It is a cooperative memory mystery for 2 to 6 players that takes about eight minutes and needs no login.",
-      ]],
-      ["How it works", [
-        "Each player watches a few seconds of footage from one camera, alone. The group then compares what they saw, connects the pieces no single player has, and reconstructs the evidence to name the thief.",
-      ]],
-      ["Design decisions", [
-        "The hardest part was keeping everyone synchronized while protecting private evidence. Players move through the game together, but no one can see another player's footage.",
-        "Designing the clues and the museum-security aesthetic was the part I enjoyed most.",
-      ]],
-      ["What I learned", [
-        "A shared experience depends on reliable shared state and clear feedback. Players need to trust what the game shows them and understand what just happened.",
-      ]],
-      ["Next steps", [
-        "New cases, randomized clues, accessibility options and more playtesting.",
-      ]],
-    ],
-  },
-  {
-    id: "aurora", name: "Aurora Immersion", tile: "t-aurora", art: "aurora",
-    kind: "Immersive learning experience",
-    status: "Completed · January 2024", live: false,
-    purpose: "A learning experience I designed for four English learners. Instead of simulating real situations in a classroom, the program used real ones: travel, tours and everyday interactions became the setting for real language use.",
-    sections: [
-      ["Context and problem", [
-        "A classroom can only simulate the situations in which learners actually need a language. In January 2024, I designed and coordinated Aurora Immersion, a learning experience for four students travelling through Denmark, Norway and Iceland.",
-      ]],
-      ["Learning design approach", [
-        "English practice was built into the trip itself. Tours, travel and everyday interactions became contexts for using the language with a real purpose, so practice happened in authentic situations rather than in exercises.",
-        "The design follows the same principle as my one-to-one tutoring: start from what learners need to do with the language, then create the conditions for them to do it.",
-      ]],
-      ["Earlier work", [
-        "The program built on a customized exchange I planned in Denmark in August 2023: an individual immersion experience that included enrollment in a local school and extracurricular activities for authentic language practice.",
-      ]],
-    ],
-  },
+  { id: "lynce", tile: "t-lynce", image: "images/lynce.jpg", live: true, href: "https://lynce-paths-platformzip.replit.app" },
+  { id: "lesson-study", tile: "t-lesson", art: "lesson", live: false },
+  { id: "ai-tinkery", tile: "t-tinkery", image: "images/ai-tinkery.jpg", live: true, href: "https://ai-tinkery-workshop-onboarding.replit.app/" },
+  { id: "memory-heist", tile: "t-heist", image: "images/memory-heist.jpg", live: false, href: "https://merry-malabi-d3f062.netlify.app/" },
+  { id: "aurora", tile: "t-aurora", art: "aurora", live: false },
 ];
 
-const RESEARCH_INTRO = "My research looks at attention, cognitive flexibility and motivation in learning, mostly in mathematics, through the NeuroMATH Research Group and my M.Sc. in Neuroscience and Behavior at the University of São Paulo.";
+const TEXT = {
+  /* ---------------------------- ENGLISH ---------------------------- */
+  en: {
+    nav: { work: "Work", about: "About", research: "Research", contact: "Contact" },
+    ui: {
+      skip: "Skip to selected work", navLabel: "Main", langLabel: "Language",
+      heroLine1: "Designing for", heroLine2: "how people learn.",
+      lede: name => `I'm ${name}. I'm interested in how adults acquire knowledge, develop skills, understand complex information, and navigate unfamiliar systems, and how thoughtful design can support these processes.`,
+      meta: "Learning Design and Technology at Stanford · Neuroscience and Behavior at the University of São Paulo",
+      areasLabel: "Areas of work", cta: "See selected work", nowLabel: "Currently",
+      now1Small: "Now building", now1: "Lynce Paths, a planning tool for tutors of adult learners",
+      now2Small: "Mentor since October 2026", now2: "AI Tinkery, Stanford Accelerator for Learning",
+      workTitle: "Selected work", workIntro: "Learning products, research and experience design. Each project opens into a short case study.",
+      readCase: "Read the case study", readCaseOf: name => `Read the ${name} case study`,
+      newTab: "(opens in a new tab)", close: "Close case study",
+      artExample: "Worked example", artTask: "Your task",
+      route: ["Denmark", "Norway", "Iceland"], routeNote: "Four learners · January 2024",
+      aboutTitle: "About", researchTitle: "Research",
+      contact1: "Let's", contact2: "connect.",
+      contactText: "I'm interested in conversations about learning, research and product design. Based in Stanford, California.",
+      email: "Email", copy: "Copy", copied: "Copied", copyFail: "Select to copy",
+      resume: "Resume", download: "Download (PDF)", backTop: "Back to top",
+    },
+    areas: ["Learning experience design", "Human-centered product design", "Learning science"],
+    about: {
+      big: "My work starts from questions about learning: how attention works, why some explanations are easier to follow than others, and what people need when a system is new to them.",
+      story: [
+        "I'm a master's student in Learning Design and Technology at Stanford's Graduate School of Education. Alongside it, I'm completing an M.Sc. in Neuroscience and Behavior at the University of São Paulo, where my dissertation studies selective attention in the design of digital tasks for learning trigonometry.",
+        "Since 2020, I've designed personalized English learning experiences for adults, one learner at a time. I build curricula around each person's goals and adapt activities and feedback as I learn what they need. That practice is where many of my design questions come from.",
+        "At the AI Tinkery, part of the Stanford Accelerator for Learning, I help students and educators explore generative AI tools hands-on.",
+        "Before this, I studied law and worked at a law firm, drafting contracts and legal filings and supporting privacy policies under Brazil's data protection law. That work made me pay attention to how people deal with dense, high-stakes information.",
+      ],
+      eduTitle: "Education",
+      edu: [
+        ["M.S., Learning Design and Technology", "Stanford University · expected 2027 · Lemann Fellow"],
+        ["M.Sc., Neuroscience and Behavior", "University of São Paulo · since 2025"],
+        ["Bachelor of Laws", "ESAMC University, Brazil · 2017 to 2021"],
+      ],
+      languages: "Portuguese (native) · English (C1) · Danish (basic)",
+      waysTitle: "How I work",
+      ways: [
+        ["Understand people first", "Needfinding before solutions. In Lynce, it changed who the product was for."],
+        ["Apply learning science", "Attention, memory and cognitive load shape how I structure information and tasks."],
+        ["Pay attention to first contact", "A new language, a legal document, an AI tool: I look at what people need when something is unfamiliar."],
+      ],
+    },
+    projects: {
+      "lynce": {
+        name: "Lynce",
+        alt: "Lynce Paths landing page: lessons that start with the learner, not only their level.",
+        kind: "Tutor-centered learning technology · Stanford LDT project",
+        status: "In development · since August 2025",
+        linkLabel: "Explore the prototype",
+        purpose: "Helps independent tutors plan English lessons for adults around each learner's goals, real-life situations and strengths, not only their level. Suggestions follow readable rules; no AI model analyzes learners.",
+        sections: [
+          ["Context and problem", [
+            "I started Lynce in August 2025, and it is now also my project in Stanford's Learning Design and Technology program. It began with a question close to my own tutoring practice: how can speaking practice fit each adult learner's goals, situations and confidence?",
+          ]],
+          ["Research and discovery", [
+            "I surveyed 61 current and 14 former adult English learners, ran a tutor questionnaire, and interviewed a teacher.",
+            "Most learners (51 of 60) said conversations with people helped them learn, and 37 of 60 named rigid methods with little adaptation as an obstacle. One tutor spent 25 minutes adapting materials for a single 45-minute lesson.",
+            "These findings shifted the focus from learners to independent tutors, who already personalize learning and carry the preparation it requires.",
+            "These are convenience samples with self-reported answers, so the numbers describe only these groups.",
+          ]],
+          ["My contribution and design decisions", [
+            "Tutors keep the pedagogical decisions. Every lesson suggestion shows why it was chosen (goal, situation, interests, level), so the tutor can agree or disagree.",
+            "Learners control their profile. Each section can be shared or hidden, and hidden sections never reach the tutor.",
+            "Every lesson ends in a communication task, rehearsed online and continued live with the tutor, because learners said conversation helped them most.",
+            "Learners choose when they receive feedback. Nine of 14 former students preferred feedback after speaking.",
+          ]],
+          ["Prototype", [
+            "I built and iterated Lynce Paths with AI-assisted development tools. It is a working prototype with separate tutor and learner views, learner onboarding, lesson suggestions with their reasons, adaptation controls, and a lesson plan tutors can copy into Google Docs or Canvas. The demo uses fictional learners.",
+          ]],
+          ["Next steps", [
+            "Lynce Paths is an exploratory research prototype, not a validated instructional intervention. A pilot evaluation is the next step.",
+          ]],
+        ],
+      },
+      "lesson-study": {
+        name: "Lesson Usability Study",
+        kind: "Learning tool evaluation and user testing · Stanford EDUC 281",
+        status: "Completed · December 2026",
+        purpose: "A learning sciences evaluation of a digital English platform, with user testing across four Brazilian learners. Many difficulties came from the interface, not the language.",
+        sections: [
+          ["Context and problem", [
+            "For a Stanford course on analyzing digital learning tools (EDUC 281), I evaluated a subscription platform of English teaching materials from the perspective of Brazilian adolescents and adults learning English. I analyzed three interactive lessons, used both in teacher-led online classes and as independent assigned practice.",
+            "The central question: does the design help learners move from understanding new language to using it on their own, in a new context?",
+          ]],
+          ["Research and discovery", [
+            "I ran three formative user-testing sessions with four Brazilian learners aged 14 to 30, under different conditions: a think-aloud with a returning adult learner, a teacher-mediated lesson with two adolescents, and an independent assigned lesson with a first-time adult user.",
+            "I combined the sessions with the platform's documentation, teacher-dashboard data, an independent public review and learning sciences research, and rated the tool against four criteria: use of technology, understanding of the content, benefit to the learner, and inclusion.",
+          ]],
+          ["Findings", [
+            "Many difficulties were about the interface, not the English. One learner took the worked examples for the exercise itself and skipped the main reading because it looked like a quotation. When reading the screen competes with the language, a wrong answer may reflect navigation rather than knowledge.",
+            "Recognizing a word is not the same as using it. The automated grader gave full credit for \"posting\" when the answer was \"post\", without telling the learner whether it assessed meaning or form.",
+            "Scores mixed different things. The lesson total combined completed reading tasks with comprehension and speaking, and the speaking score was based on a transcript, with no criterion-level subscores.",
+            "The response format affected whether learners spoke. A learner who had skipped recorded speaking tasks before explained his ideas in English once he could speak live instead.",
+          ]],
+          ["Recommendations", [
+            "In priority order: visually separate goals, examples and instructions, and add a short lesson map; offer hints, captions and replay at the point of need; build a gradual path from notes and rehearsal to speaking and revision; and make automated feedback say what it assesses, with subscores and a summary of next steps.",
+            "Each recommendation comes with a metric to test. I also wrote a logic model linking the design changes to learning outcomes, with transfer tasks that check what learners can do in a new context before a lesson, right after it, and one to two weeks later.",
+          ]],
+          ["Limitations", [
+            "Four participants under three different conditions support formative design judgments, not claims about the platform's effectiveness or about age differences. The teacher's support in two sessions also means those results cannot be attributed to the platform alone.",
+          ]],
+        ],
+      },
+      "ai-tinkery": {
+        name: "AI Tinkery",
+        alt: "AI Tinkery workshop request page with an example one-page workshop overview.",
+        kind: "Workshop request system · Stanford Accelerator for Learning",
+        status: "In use by the AI Tinkery team",
+        linkLabel: "See the request flow",
+        purpose: "A workshop request system the AI Tinkery team now uses. Departments describe their goals once, in writing, and get back a one-page workshop overview.",
+        sections: [
+          ["Context", [
+            "The AI Tinkery is a space in the Stanford Accelerator for Learning where students and educators explore generative AI hands-on. As a mentor since October 2026, I facilitate hands-on exploration, test and compare AI platforms, and contribute to workshops.",
+            "Departments that want a tailored workshop need a simple way to explain their goals, tools and constraints. Facilitators need enough information to design for the actual group.",
+          ]],
+          ["Design decisions", [
+            "Backward design. The request starts with the team's goal, a few real work tasks and what people should leave with. Learning objectives and activities follow from those answers.",
+            "No scheduling calls. The requester fills in one short form at their own pace and can save progress and come back.",
+            "Participants have a voice. A short anonymous survey shows where the group is, so the workshop fits the people in the room.",
+            "Boundaries come first. The form asks about sensitive data and tools the team cannot use before any activity is chosen.",
+          ]],
+          ["The system", [
+            "The AI Tinkery team now uses the system. It supports facilitator sign-in and requests with up to three preferred dates.",
+            "It covers the request form, the participant survey link and a one-page workshop overview with objectives, agenda and timing. Activities come from the Tinkery's activity library, organized around understanding, shaping and evaluating AI, with starter and stretch versions for groups with mixed experience.",
+          ]],
+        ],
+      },
+      "memory-heist": {
+        name: "Memory Heist",
+        alt: "Memory Heist landing page: a cooperative memory mystery with recovered security footage.",
+        kind: "Cooperative memory game",
+        status: "Prototype · 2026",
+        linkLabel: "Play the game",
+        purpose: "A cooperative mystery for 2 to 6 players. Each player studies private security footage, then the group shares memories to catch a diamond thief.",
+        sections: [
+          ["Context", [
+            "Memory Heist is a game I developed during a design challenge in 2026. It is a cooperative memory mystery for 2 to 6 players that takes about eight minutes and needs no login.",
+          ]],
+          ["How it works", [
+            "Each player watches a few seconds of footage from one camera, alone. The group then compares what they saw, connects the pieces no single player has, and reconstructs the evidence to name the thief.",
+          ]],
+          ["Design decisions", [
+            "The hardest part was keeping everyone synchronized while protecting private evidence. Players move through the game together, but no one can see another player's footage.",
+            "Designing the clues and the museum-security aesthetic was the part I enjoyed most.",
+          ]],
+          ["What I learned", [
+            "A shared experience depends on reliable shared state and clear feedback. Players need to trust what the game shows them and understand what just happened.",
+          ]],
+          ["Next steps", [
+            "New cases, randomized clues, accessibility options and more playtesting.",
+          ]],
+        ],
+      },
+      "aurora": {
+        name: "Aurora Immersion",
+        kind: "Immersive learning experience",
+        status: "Completed · January 2024",
+        purpose: "A learning experience I designed for four English learners. Instead of simulating real situations in a classroom, the program used real ones: travel, tours and everyday interactions became the setting for real language use.",
+        sections: [
+          ["Context and problem", [
+            "A classroom can only simulate the situations in which learners actually need a language. In January 2024, I designed and coordinated Aurora Immersion, a learning experience for four students travelling through Denmark, Norway and Iceland.",
+          ]],
+          ["Learning design approach", [
+            "English practice was built into the trip itself. Tours, travel and everyday interactions became contexts for using the language with a real purpose, so practice happened in authentic situations rather than in exercises.",
+            "The design follows the same principle as my one-to-one tutoring: start from what learners need to do with the language, then create the conditions for them to do it.",
+          ]],
+          ["Earlier work", [
+            "The program built on a customized exchange I planned in Denmark in August 2023: an individual immersion experience that included enrollment in a local school and extracurricular activities for authentic language practice.",
+          ]],
+        ],
+      },
+    },
+    researchIntro: "My research looks at attention, cognitive flexibility and motivation in learning, mostly in mathematics, through the NeuroMATH Research Group and my M.Sc. in Neuroscience and Behavior at the University of São Paulo.",
+    research: [
+      { when: "In progress", title: "Neurodidactic Analysis of Selective Attention: A Study of Digital Task Design in Learning Trigonometric Ratios in a Right Triangle",
+        note: null, status: "M.Sc. dissertation · expected 2027", venue: "University of São Paulo" },
+      { when: "2026", title: "Attentional Processes in the Design of Mathematics Learning Apps: An Analysis of Digital Platforms",
+        note: "Analyzes five mathematics learning apps using frameworks from cognitive neuroscience and didactics.",
+        status: "Manuscript · revision submitted", venue: "RECEM" },
+      { when: "2025", title: "Neurodidactic Analysis of Verbal Arithmetic Tasks: Contrasts in Dorsolateral Prefrontal Cortex Activation and Cognitive Flexibility in National and International Materials",
+        note: null, status: "Manuscript · revision submitted", venue: "Revista Neurociências e Comportamento, USP" },
+      { when: "June 2025", title: "Cognitive Performance Over Time: A Pilot Study Using Cogniscan",
+        note: "Preliminary findings on cognitive performance dynamics. I also co-authored validation work on Cogniscan, a computerized cognitive assessment tool, in a Brazilian sample.",
+        status: "Poster presentation", venue: "FENS Regional Meeting" },
+      { when: "2025", title: "Personality, Attention, and Mathematical Learning: A Multidimensional Analysis",
+        note: "As a research assistant (January to July 2025), I contributed to literature reviews, study design, ethics submissions and protocols, and to instruments assessing selective attention and motivation in mathematical tasks.",
+        status: "Research project", venue: "NeuroMATH Research Group" },
+      { when: "Forthcoming", title: "Neuromodulation: What is it? How does it occur? and Neuromodulation: Can it be applied to education?",
+        note: "Co-author of chapters 14 and 15 in Neuroscience and Education: Epistemologies, Evidence, and Innovations on How the Brain Learns Mathematics and Related Areas.",
+        status: "Book chapters · forthcoming", venue: "Mathematics Education Collection" },
+      { when: "June 2025", title: "FENS Early Career Training Programme",
+        note: "One of ten participants selected worldwide for hands-on EEG-fMRI training at Oslo University Hospital.",
+        status: "Training award", venue: "Federation of European Neuroscience Societies" },
+    ],
+  },
 
-const RESEARCH = [
-  { when: "In progress", title: "Neurodidactic Analysis of Selective Attention: A Study of Digital Task Design in Learning Trigonometric Ratios in a Right Triangle",
-    note: null, status: "M.Sc. dissertation · expected 2027", venue: "University of São Paulo" },
-  { when: "2026", title: "Attentional Processes in the Design of Mathematics Learning Apps: An Analysis of Digital Platforms",
-    note: "Analyzes five mathematics learning apps using frameworks from cognitive neuroscience and didactics.",
-    status: "Manuscript · revision submitted", venue: "RECEM" },
-  { when: "2025", title: "Neurodidactic Analysis of Verbal Arithmetic Tasks: Contrasts in Dorsolateral Prefrontal Cortex Activation and Cognitive Flexibility in National and International Materials",
-    note: null, status: "Manuscript · revision submitted", venue: "Revista Neurociências e Comportamento, USP" },
-  { when: "June 2025", title: "Cognitive Performance Over Time: A Pilot Study Using Cogniscan",
-    note: "Preliminary findings on cognitive performance dynamics. I also co-authored validation work on Cogniscan, a computerized cognitive assessment tool, in a Brazilian sample.",
-    status: "Poster presentation", venue: "FENS Regional Meeting" },
-  { when: "2025", title: "Personality, Attention, and Mathematical Learning: A Multidimensional Analysis",
-    note: "As a research assistant (January to July 2025), I contributed to literature reviews, study design, ethics submissions and protocols, and to instruments assessing selective attention and motivation in mathematical tasks.",
-    status: "Research project", venue: "NeuroMATH Research Group" },
-  { when: "Forthcoming", title: "Neuromodulation: What is it? How does it occur? and Neuromodulation: Can it be applied to education?",
-    note: "Co-author of chapters 14 and 15 in Neuroscience and Education: Epistemologies, Evidence, and Innovations on How the Brain Learns Mathematics and Related Areas.",
-    status: "Book chapters · forthcoming", venue: "Mathematics Education Collection" },
-  { when: "June 2025", title: "FENS Early Career Training Programme",
-    note: "One of ten participants selected worldwide for hands-on EEG-fMRI training at Oslo University Hospital.",
-    status: "Training award", venue: "Federation of European Neuroscience Societies" },
-];
+  /* ---------------------------- PORTUGUÊS ---------------------------- */
+  pt: {
+    nav: { work: "Projetos", about: "Sobre", research: "Pesquisa", contact: "Contato" },
+    ui: {
+      skip: "Pular para os projetos", navLabel: "Principal", langLabel: "Idioma",
+      heroLine1: "Design para", heroLine2: "quem aprende.",
+      lede: name => `Eu sou ${name}. Me interesso por como adultos adquirem conhecimento, desenvolvem habilidades, entendem informações complexas e se orientam em sistemas desconhecidos, e por como um design cuidadoso pode apoiar esses processos.`,
+      meta: "Learning Design and Technology em Stanford · Neurociências e Comportamento na Universidade de São Paulo",
+      areasLabel: "Áreas de atuação", cta: "Ver projetos", nowLabel: "Atualmente",
+      now1Small: "Em construção", now1: "Lynce Paths, uma ferramenta de planejamento para tutores de alunos adultos",
+      now2Small: "Mentoria desde outubro de 2026", now2: "AI Tinkery, Stanford Accelerator for Learning",
+      workTitle: "Projetos", workIntro: "Produtos de aprendizagem, pesquisa e design de experiências. Cada projeto abre um estudo de caso curto.",
+      readCase: "Ler o estudo de caso", readCaseOf: name => `Ler o estudo de caso de ${name}`,
+      newTab: "(abre em uma nova aba)", close: "Fechar estudo de caso",
+      artExample: "Exemplo resolvido", artTask: "Sua tarefa",
+      route: ["Dinamarca", "Noruega", "Islândia"], routeNote: "Quatro alunos · janeiro de 2024",
+      aboutTitle: "Sobre", researchTitle: "Pesquisa",
+      contact1: "Vamos", contact2: "conversar.",
+      contactText: "Tenho interesse em conversas sobre aprendizagem, pesquisa e design de produto. Moro em Stanford, Califórnia.",
+      email: "E-mail", copy: "Copiar", copied: "Copiado", copyFail: "Selecione para copiar",
+      resume: "Currículo", download: "Baixar (PDF)", backTop: "Voltar ao topo",
+    },
+    areas: ["Design de experiências de aprendizagem", "Design de produto centrado nas pessoas", "Ciências da aprendizagem"],
+    about: {
+      big: "Meu trabalho parte de perguntas sobre aprendizagem: como a atenção funciona, por que algumas explicações são mais fáceis de acompanhar do que outras e do que as pessoas precisam quando um sistema é novo para elas.",
+      story: [
+        "Sou estudante de mestrado em Learning Design and Technology na Graduate School of Education de Stanford. Paralelamente, estou concluindo o mestrado em Neurociências e Comportamento na Universidade de São Paulo, onde minha dissertação estuda a atenção seletiva no design de tarefas digitais para o ensino de trigonometria.",
+        "Desde 2020, crio experiências personalizadas de aprendizagem de inglês para adultos, um aluno de cada vez. Monto currículos a partir dos objetivos de cada pessoa e adapto atividades e feedback conforme entendo do que ela precisa. Muitas das minhas perguntas de design vêm dessa prática.",
+        "No AI Tinkery, parte do Stanford Accelerator for Learning, ajudo estudantes e educadores a explorar ferramentas de IA generativa na prática.",
+        "Antes disso, estudei Direito e trabalhei em um escritório de advocacia, redigindo contratos e peças processuais e apoiando políticas de privacidade de acordo com a LGPD. Esse trabalho me fez prestar atenção em como as pessoas lidam com informações densas e de alto impacto.",
+      ],
+      eduTitle: "Formação",
+      edu: [
+        ["Mestrado (M.S.) em Learning Design and Technology", "Universidade Stanford · previsão 2027 · Lemann Fellow"],
+        ["Mestrado em Neurociências e Comportamento", "Universidade de São Paulo · desde 2025"],
+        ["Bacharelado em Direito", "ESAMC, Brasil · 2017 a 2021"],
+      ],
+      languages: "Português (nativo) · Inglês (C1) · Dinamarquês (básico)",
+      waysTitle: "Como eu trabalho",
+      ways: [
+        ["Entender as pessoas primeiro", "Pesquisa de necessidades antes das soluções. No Lynce, isso mudou para quem o produto era."],
+        ["Aplicar as ciências da aprendizagem", "Atenção, memória e carga cognitiva orientam como estruturo informações e tarefas."],
+        ["Cuidar do primeiro contato", "Uma língua nova, um documento jurídico, uma ferramenta de IA: observo do que as pessoas precisam quando algo é desconhecido."],
+      ],
+    },
+    projects: {
+      "lynce": {
+        name: "Lynce",
+        alt: "Página inicial do Lynce Paths: aulas que partem do aluno, não só do nível dele.",
+        kind: "Tecnologia educacional centrada no tutor · Projeto do LDT em Stanford",
+        status: "Em desenvolvimento · desde agosto de 2025",
+        linkLabel: "Explorar o protótipo",
+        purpose: "Ajuda tutores independentes a planejar aulas de inglês para adultos a partir dos objetivos, das situações reais e dos pontos fortes de cada aluno, não só do nível. As sugestões seguem regras legíveis; nenhum modelo de IA analisa os alunos.",
+        sections: [
+          ["Contexto e problema", [
+            "Comecei o Lynce em agosto de 2025, e hoje ele também é meu projeto no programa de Learning Design and Technology de Stanford. Ele nasceu de uma pergunta próxima da minha prática de tutoria: como a prática de conversação pode se ajustar aos objetivos, às situações e à confiança de cada aluno adulto?",
+          ]],
+          ["Pesquisa e descoberta", [
+            "Apliquei questionários a 61 alunos adultos de inglês e a 14 ex-alunos, outro questionário a tutores, e fiz uma entrevista com docente.",
+            "A maioria dos alunos (51 de 60) disse que conversar com pessoas ajudou no aprendizado, e 37 de 60 apontaram métodos rígidos, com pouca adaptação, como obstáculo. Em um caso, adaptar materiais para uma única aula de 45 minutos levou 25 minutos.",
+            "Esses resultados mudaram o foco dos alunos para os tutores independentes, que já personalizam o ensino e arcam com a preparação que isso exige.",
+            "São amostras de conveniência, com respostas autorrelatadas, então os números descrevem apenas esses grupos.",
+          ]],
+          ["Minha contribuição e decisões de design", [
+            "Os tutores mantêm as decisões pedagógicas. Cada sugestão de aula mostra por que foi escolhida (objetivo, situação, interesses, nível), para que o tutor possa concordar ou discordar.",
+            "Os alunos controlam o próprio perfil. Cada seção pode ser compartilhada ou ocultada, e seções ocultas nunca chegam ao tutor.",
+            "Toda aula termina em uma tarefa de comunicação, ensaiada online e continuada ao vivo com o tutor, porque os alunos disseram que conversar era o que mais ajudava.",
+            "Os alunos escolhem quando recebem feedback. Nove de 14 ex-alunos preferiam receber feedback depois de falar.",
+          ]],
+          ["Protótipo", [
+            "Construí e iterei o Lynce Paths com ferramentas de desenvolvimento assistidas por IA. É um protótipo funcional com visões separadas para tutor e aluno, onboarding do aluno, sugestões de aula com as razões de cada uma, controles de adaptação e um plano de aula que o tutor pode copiar para o Google Docs ou o Canvas. A demonstração usa alunos fictícios.",
+          ]],
+          ["Próximos passos", [
+            "O Lynce Paths é um protótipo de pesquisa exploratório, não uma intervenção instrucional validada. O próximo passo é uma avaliação piloto.",
+          ]],
+        ],
+      },
+      "lesson-study": {
+        name: "Estudo de Usabilidade de Aulas",
+        kind: "Avaliação de ferramenta de aprendizagem e testes com usuários · Stanford EDUC 281",
+        status: "Concluído · dezembro de 2026",
+        purpose: "Uma avaliação de uma plataforma digital de inglês com base nas ciências da aprendizagem, com testes com quatro alunos brasileiros. Muitas dificuldades vinham da interface, não da língua.",
+        sections: [
+          ["Contexto e problema", [
+            "Em uma disciplina de Stanford sobre análise de ferramentas digitais de aprendizagem (EDUC 281), avaliei uma plataforma por assinatura de materiais didáticos de inglês, do ponto de vista de adolescentes e adultos brasileiros que aprendem inglês. Analisei três aulas interativas, usadas tanto em aulas online conduzidas por docentes quanto como prática independente.",
+            "A pergunta central: o design ajuda os alunos a passar da compreensão de uma língua nova para o uso autônomo dela, em um contexto novo?",
+          ]],
+          ["Pesquisa e descoberta", [
+            "Conduzi três sessões formativas de teste com quatro alunos brasileiros de 14 a 30 anos, em condições diferentes: um think-aloud com uma pessoa adulta que já usava a plataforma, uma aula com mediação docente para dois adolescentes e uma aula independente com uma pessoa adulta que usava a plataforma pela primeira vez.",
+            "Combinei as sessões com a documentação da plataforma, dados do painel docente, uma análise pública independente e pesquisas das ciências da aprendizagem, e avaliei a ferramenta em quatro critérios: uso da tecnologia, compreensão do conteúdo, benefício para o aluno e inclusão.",
+          ]],
+          ["Resultados", [
+            "Muitas dificuldades tinham a ver com a interface, não com o inglês. Uma pessoa confundiu os exemplos resolvidos com o próprio exercício e pulou a leitura principal porque ela parecia uma citação. Quando ler a tela compete com a língua, uma resposta errada pode refletir a navegação, e não o conhecimento.",
+            "Reconhecer uma palavra não é o mesmo que usá-la. A correção automática deu nota máxima para \"posting\" quando a resposta era \"post\", sem dizer ao aluno se avaliava significado ou forma.",
+            "As notas misturavam coisas diferentes. O total da aula juntava tarefas de leitura concluídas com compreensão e fala, e a nota de fala se baseava em uma transcrição, sem notas separadas por critério.",
+            "O formato de resposta influenciava se os alunos falavam. Um aluno que antes pulava as tarefas de fala gravada explicou suas ideias em inglês quando pôde falar ao vivo.",
+          ]],
+          ["Recomendações", [
+            "Em ordem de prioridade: separar visualmente objetivos, exemplos e instruções, e adicionar um mapa curto da aula; oferecer dicas, legendas e repetição de áudio no momento em que o aluno precisa; construir um caminho gradual das anotações e do ensaio até a fala e a revisão; e fazer o feedback automático dizer o que avalia, com notas por critério e um resumo dos próximos passos.",
+            "Cada recomendação vem com uma métrica para teste. Também elaborei um modelo lógico que liga as mudanças de design aos resultados de aprendizagem, com tarefas de transferência que verificam o que os alunos conseguem fazer em um contexto novo antes da aula, logo depois dela e de uma a duas semanas depois.",
+          ]],
+          ["Limitações", [
+            "Quatro participantes em três condições diferentes sustentam julgamentos formativos de design, não afirmações sobre a eficácia da plataforma ou sobre diferenças de idade. O apoio docente em duas sessões também impede atribuir esses resultados apenas à plataforma.",
+          ]],
+        ],
+      },
+      "ai-tinkery": {
+        name: "AI Tinkery",
+        alt: "Página de solicitação de workshops do AI Tinkery com um exemplo de visão geral do workshop em uma página.",
+        kind: "Sistema de solicitação de workshops · Stanford Accelerator for Learning",
+        status: "Em uso pela equipe do AI Tinkery",
+        linkLabel: "Ver o fluxo de solicitação",
+        purpose: "Um sistema de solicitação de workshops que a equipe do AI Tinkery já usa. Os departamentos descrevem seus objetivos uma única vez, por escrito, e recebem uma visão geral do workshop em uma página.",
+        sections: [
+          ["Contexto", [
+            "O AI Tinkery é um espaço do Stanford Accelerator for Learning onde estudantes e educadores exploram IA generativa na prática. Desde outubro de 2026, atuo na mentoria: facilito explorações práticas, testo e comparo plataformas de IA e contribuo com workshops.",
+            "Departamentos que querem um workshop sob medida precisam de um jeito simples de explicar seus objetivos, ferramentas e restrições. Quem facilita precisa de informação suficiente para planejar para o grupo real.",
+          ]],
+          ["Decisões de design", [
+            "Design reverso (backward design). A solicitação começa pelo objetivo da equipe, por algumas tarefas reais de trabalho e pelo que as pessoas devem levar do workshop. Os objetivos de aprendizagem e as atividades decorrem dessas respostas.",
+            "Sem reuniões de agendamento. Quem solicita preenche um formulário curto no próprio ritmo, pode salvar o progresso e voltar depois.",
+            "Os participantes têm voz. Uma pesquisa curta e anônima mostra em que ponto o grupo está, para que o workshop se ajuste às pessoas na sala.",
+            "Limites vêm primeiro. O formulário pergunta sobre dados sensíveis e ferramentas que a equipe não pode usar antes de qualquer atividade ser escolhida.",
+          ]],
+          ["O sistema", [
+            "A equipe do AI Tinkery já usa o sistema. Ele permite login de facilitadores e solicitações com até três datas de preferência.",
+            "Ele inclui o formulário de solicitação, o link da pesquisa com participantes e uma visão geral do workshop em uma página, com objetivos, agenda e tempos. As atividades vêm da biblioteca de atividades do Tinkery, organizada em torno de entender, moldar e avaliar a IA, com versões iniciais e avançadas para grupos com experiências diferentes.",
+          ]],
+        ],
+      },
+      "memory-heist": {
+        name: "Memory Heist",
+        alt: "Página inicial do Memory Heist: um mistério cooperativo de memória com imagens recuperadas de câmeras de segurança.",
+        kind: "Jogo cooperativo de memória",
+        status: "Protótipo · 2026",
+        linkLabel: "Jogar",
+        purpose: "Um mistério cooperativo para 2 a 6 jogadores. Cada pessoa estuda imagens privadas de câmeras de segurança, e depois o grupo compartilha memórias para pegar um ladrão de diamantes.",
+        sections: [
+          ["Contexto", [
+            "Memory Heist é um jogo que desenvolvi durante um desafio de design em 2026. É um mistério cooperativo de memória para 2 a 6 jogadores, dura cerca de oito minutos e não exige login.",
+          ]],
+          ["Como funciona", [
+            "Cada jogador assiste sozinho a alguns segundos de imagens de uma câmera. Depois o grupo compara o que viu, conecta as peças que nenhum jogador tem sozinho e reconstrói as evidências para apontar o ladrão.",
+          ]],
+          ["Decisões de design", [
+            "A parte mais difícil foi manter todos sincronizados e, ao mesmo tempo, proteger as evidências privadas. Os jogadores avançam juntos, mas ninguém vê as imagens de outro jogador.",
+            "Criar as pistas e a estética de segurança de museu foi a parte de que mais gostei.",
+          ]],
+          ["O que aprendi", [
+            "Uma experiência compartilhada depende de um estado compartilhado confiável e de feedback claro. Os jogadores precisam confiar no que o jogo mostra e entender o que acabou de acontecer.",
+          ]],
+          ["Próximos passos", [
+            "Novos casos, pistas aleatórias, opções de acessibilidade e mais testes com jogadores.",
+          ]],
+        ],
+      },
+      "aurora": {
+        name: "Aurora Immersion",
+        kind: "Experiência de aprendizagem imersiva",
+        status: "Concluído · janeiro de 2024",
+        purpose: "Uma experiência de aprendizagem que criei para quatro alunos de inglês. Em vez de simular situações reais em sala de aula, o programa usou situações reais: viagens, passeios e interações do dia a dia viraram o cenário para o uso real da língua.",
+        sections: [
+          ["Contexto e problema", [
+            "Uma sala de aula só consegue simular as situações em que os alunos realmente precisam de uma língua. Em janeiro de 2024, criei e coordenei o Aurora Immersion, uma experiência de aprendizagem para quatro estudantes em viagem pela Dinamarca, Noruega e Islândia.",
+          ]],
+          ["Abordagem de design de aprendizagem", [
+            "A prática de inglês fazia parte da própria viagem. Passeios, deslocamentos e interações do dia a dia viraram contextos para usar a língua com um propósito real, então a prática acontecia em situações autênticas, e não em exercícios.",
+            "O design segue o mesmo princípio da minha tutoria individual: partir do que os alunos precisam fazer com a língua e criar as condições para que façam isso.",
+          ]],
+          ["Trabalho anterior", [
+            "O programa partiu de um intercâmbio personalizado que planejei na Dinamarca em agosto de 2023: uma experiência de imersão individual que incluía matrícula em uma escola local e atividades extracurriculares para prática autêntica da língua.",
+          ]],
+        ],
+      },
+    },
+    researchIntro: "Minha pesquisa investiga atenção, flexibilidade cognitiva e motivação na aprendizagem, principalmente em matemática, no Grupo de Pesquisa NeuroMATH e no meu mestrado em Neurociências e Comportamento na Universidade de São Paulo.",
+    research: [
+      { when: "Em andamento", title: "Análise neurodidática da atenção seletiva: um estudo do design de tarefas digitais na aprendizagem das razões trigonométricas no triângulo retângulo",
+        note: null, status: "Dissertação de mestrado · previsão 2027", venue: "Universidade de São Paulo" },
+      { when: "2026", title: "Processos atencionais no design de aplicativos de aprendizagem de matemática: uma análise de plataformas digitais",
+        note: "Analisa cinco aplicativos de aprendizagem de matemática com referenciais da neurociência cognitiva e da didática.",
+        status: "Manuscrito · revisão enviada", venue: "RECEM" },
+      { when: "2025", title: "Análise neurodidática de tarefas aritméticas verbais: contrastes na ativação do córtex pré-frontal dorsolateral e na flexibilidade cognitiva em materiais nacionais e internacionais",
+        note: null, status: "Manuscrito · revisão enviada", venue: "Revista Neurociências e Comportamento, USP" },
+      { when: "Junho de 2025", title: "Desempenho cognitivo ao longo do tempo: um estudo piloto com o Cogniscan",
+        note: "Resultados preliminares sobre a dinâmica do desempenho cognitivo. Também assino, em coautoria, um trabalho de validação do Cogniscan, uma ferramenta computadorizada de avaliação cognitiva, em uma amostra brasileira.",
+        status: "Apresentação de pôster", venue: "FENS Regional Meeting" },
+      { when: "2025", title: "Personalidade, atenção e aprendizagem matemática: uma análise multidimensional",
+        note: "Como assistente de pesquisa (janeiro a julho de 2025), contribuí com revisões de literatura, desenho do estudo, submissões ao comitê de ética e protocolos, e com instrumentos de avaliação da atenção seletiva e da motivação em tarefas matemáticas.",
+        status: "Projeto de pesquisa", venue: "Grupo de Pesquisa NeuroMATH" },
+      { when: "No prelo", title: "Neuromodulação: o que é? Como ocorre? e Neuromodulação: pode ser aplicada à educação?",
+        note: "Coautoria dos capítulos 14 e 15 de Neurociência e Educação: epistemologias, evidências e inovações sobre como o cérebro aprende matemática e áreas afins.",
+        status: "Capítulos de livro · no prelo", venue: "Coleção Educação Matemática" },
+      { when: "Junho de 2025", title: "FENS Early Career Training Programme",
+        note: "Uma de dez pessoas selecionadas no mundo para um treinamento prático em EEG-fMRI no Hospital Universitário de Oslo.",
+        status: "Seleção para programa de formação", venue: "Federation of European Neuroscience Societies" },
+    ],
+  },
+};
+
+const AREA_COLORS = ["var(--yellow)", "var(--coral)", "var(--pink)"];
+const NAV_IDS = ["work", "about", "research", "contact"];
 
 /* =========================================================
    COMPONENTS
    ========================================================= */
-const { useState, useEffect, useRef } = React;
+const { useState, useEffect, useRef, useContext, createContext } = React;
 const html = htm.bind(React.createElement);
+const Lang = createContext(null);
 
-function Top({ active }) {
+// Merges shared project data with the words for the current language.
+const projectsFor = T => PROJECTS.map(p => ({ ...p, ...T.projects[p.id], link: p.href ? { href: p.href, label: T.projects[p.id].linkLabel } : null }));
+
+function initialLang() {
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "pt" || q === "en") return q;
+    const saved = localStorage.getItem("lang");
+    if (saved === "pt" || saved === "en") return saved;
+  } catch (e) {}
+  return "en";
+}
+
+function LangSwitch({ lang, setLang }) {
+  const { T } = useContext(Lang);
+  return html`<div class="langsw" role="group" aria-label=${T.ui.langLabel}>
+    <button lang="en" aria-pressed=${lang === "en"} onClick=${() => setLang("en")}><span aria-hidden="true">EN</span><span class="sr">English</span></button>
+    <button lang="pt" aria-pressed=${lang === "pt"} onClick=${() => setLang("pt")}><span aria-hidden="true">PT</span><span class="sr">Português</span></button>
+  </div>`;
+}
+
+function Top({ active, lang, setLang }) {
+  const { T } = useContext(Lang);
   return html`<div class="top"><div class="wrap">
     <a class="brand" href="#top">${SITE.name}</a>
-    <nav aria-label="Main"><ul class="pill">
-      ${NAV.map(([id, label]) => html`<li key=${id}><a href=${"#" + id} aria-current=${active === id ? "true" : undefined}>${label}</a></li>`)}
-    </ul></nav>
+    <div class="right">
+      <nav aria-label=${T.ui.navLabel}><ul class="pill">
+        ${NAV_IDS.map(id => html`<li key=${id}><a href=${"#" + id} aria-current=${active === id ? "true" : undefined}>${T.nav[id]}</a></li>`)}
+      </ul></nav>
+      <${LangSwitch} lang=${lang} setLang=${setLang} />
+    </div>
   </div></div>`;
 }
 
 function Hero({ onOpen }) {
-  const lynce = PROJECTS[0], tink = PROJECTS.find(p => p.id === "ai-tinkery");
+  const { T, P } = useContext(Lang);
+  const lynce = P.find(p => p.id === "lynce"), tink = P.find(p => p.id === "ai-tinkery");
   return html`<header class="band hero" id="top">
     <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <p class="mname">${SITE.name}</p>
-        <h1>Designing for<br /><em>how people learn.</em></h1>
-        <p class="lede">I'm ${SITE.name}. I'm interested in how adults acquire knowledge, develop skills, understand complex information, and navigate unfamiliar systems, and how thoughtful design can support these processes.</p>
-        <p class="meta">Learning Design and Technology at Stanford · Neuroscience and Behavior at the University of São Paulo</p>
-        <ul class="chips" aria-label="Areas of work">
-          ${AREAS.map(([t, c]) => html`<li key=${t}><i style=${{ background: c }} aria-hidden="true"></i>${t}</li>`)}
+        <h1>${T.ui.heroLine1}<br /><em>${T.ui.heroLine2}</em></h1>
+        <p class="lede">${T.ui.lede(SITE.name)}</p>
+        <p class="meta">${T.ui.meta}</p>
+        <ul class="chips" aria-label=${T.ui.areasLabel}>
+          ${T.areas.map((t, k) => html`<li key=${k}><i style=${{ background: AREA_COLORS[k] }} aria-hidden="true"></i>${t}</li>`)}
         </ul>
-        <a class="cta" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+        <a class="cta" href="#work">${T.ui.cta} <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="now" aria-label="Currently">
+      <div class="now" aria-label=${T.ui.nowLabel}>
         <button class="nowcard" onClick=${e => onOpen(lynce.id, e.currentTarget)}>
           <img src=${lynce.image} alt="" />
-          <span><small>Now building</small><b>Lynce Paths, a planning tool for tutors of adult learners</b></span>
+          <span><small>${T.ui.now1Small}</small><b>${T.ui.now1}</b></span>
         </button>
         <button class="nowcard" onClick=${e => onOpen(tink.id, e.currentTarget)}>
           <img src=${tink.image} alt="" />
-          <span><small>Mentor since October 2026</small><b>AI Tinkery, Stanford Accelerator for Learning</b></span>
+          <span><small>${T.ui.now2Small}</small><b>${T.ui.now2}</b></span>
         </button>
       </div>
     </div>
@@ -475,24 +759,28 @@ function Status({ p }) {
 }
 
 function Art({ kind, big }) {
+  const { T } = useContext(Lang);
   if (kind === "lesson") return html`<div class=${"art art-lesson" + (big ? " cs-media" : "")} aria-hidden="true">
     <div class="stack">
-      <div class="mini"><small>Worked example</small><span></span><span></span><span></span></div>
+      <div class="mini"><small>${T.ui.artExample}</small><span></span><span></span><span></span></div>
       <div class="neq">≠</div>
-      <div class="mini"><small>Your task</small><span></span><span></span><span></span></div>
+      <div class="mini"><small>${T.ui.artTask}</small><span></span><span></span><span></span></div>
     </div>
   </div>`;
+  const [a, b, c] = T.ui.route;
   return html`<div class=${"art art-aurora" + (big ? " cs-media" : "")} aria-hidden="true">
-    <p class="route">Denmark <i>→</i> Norway <i>→</i> Iceland</p>
-    <p>Four learners · January 2024</p>
+    <p class="route">${a} <i>→</i> ${b} <i>→</i> ${c}</p>
+    <p>${T.ui.routeNote}</p>
   </div>`;
 }
 
 function Ext({ link }) {
-  return html`<a class="ext" href=${link.href} target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>`;
+  const { T } = useContext(Lang);
+  return html`<a class="ext" href=${link.href} target="_blank" rel="noopener">${link.label} <span aria-hidden="true">↗</span><span class="sr"> ${T.ui.newTab}</span></a>`;
 }
 
 function Tile({ p, onOpen }) {
+  const { T } = useContext(Lang);
   return html`<article class=${"tile " + p.tile} aria-labelledby=${"t-" + p.id}>
     ${p.image
       ? html`<div class="media"><img src=${p.image} alt=${p.alt} loading="lazy" /></div>`
@@ -501,7 +789,7 @@ function Tile({ p, onOpen }) {
       <h3 id=${"t-" + p.id}>${p.name}</h3>
       <p class="purpose">${p.purpose}</p>
       <div class="acts">
-        <button class="open" onClick=${e => onOpen(p.id, e.currentTarget)} aria-label=${"Read the " + p.name + " case study"}>Read the case study <span aria-hidden="true">→</span></button>
+        <button class="open" onClick=${e => onOpen(p.id, e.currentTarget)} aria-label=${T.ui.readCaseOf(p.name)}>${T.ui.readCase} <span aria-hidden="true">→</span></button>
         ${p.link && html`<${Ext} link=${p.link} />`}
       </div>
     </div>
@@ -509,21 +797,23 @@ function Tile({ p, onOpen }) {
 }
 
 function Work({ onOpen }) {
+  const { T, P } = useContext(Lang);
   return html`<section class="band sec" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="sh">
-        <h2 id="work-title">Selected work</h2>
-        <p>Learning products, research and experience design. Each project opens into a short case study.</p>
+        <h2 id="work-title">${T.ui.workTitle}</h2>
+        <p>${T.ui.workIntro}</p>
       </div>
-      <div class="bento">${PROJECTS.map(p => html`<${Tile} key=${p.id} p=${p} onOpen=${onOpen} />`)}</div>
+      <div class="bento">${P.map(p => html`<${Tile} key=${p.id} p=${p} onOpen=${onOpen} />`)}</div>
     </div>
   </section>`;
 }
 
 function CaseStudy({ id, onClose, onGo }) {
+  const { T, P } = useContext(Lang);
   const ref = useRef(null);
-  const i = PROJECTS.findIndex(p => p.id === id);
-  const p = PROJECTS[i];
+  const i = P.findIndex(p => p.id === id);
+  const p = P[i];
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -532,12 +822,12 @@ function CaseStudy({ id, onClose, onGo }) {
     if (p) d.scrollTop = 0;
     document.documentElement.style.overflow = p ? "hidden" : "";
   }, [id]);
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
-  const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = P[(i + 1) % P.length];
+  const prev = P[(i - 1 + P.length) % P.length];
   return html`<dialog class="cs" ref=${ref} aria-labelledby="cs-title" onClose=${onClose}
       onClick=${e => { if (e.target === ref.current) ref.current.close(); }}>
     ${p && html`<div>
-      <div class="cs-x"><button class="close" onClick=${() => ref.current.close()} aria-label="Close case study">×</button></div>
+      <div class="cs-x"><button class="close" onClick=${() => ref.current.close()} aria-label=${T.ui.close}>×</button></div>
       ${p.image ? html`<div class="cs-media"><img src=${p.image} alt=${p.alt} /></div>` : html`<${Art} kind=${p.art} big=${true} />`}
       <div class="cs-head">
         <span class="kind">${p.kind}</span>
@@ -559,33 +849,24 @@ function CaseStudy({ id, onClose, onGo }) {
 }
 
 function About() {
+  const { T } = useContext(Lang);
+  const A = T.about;
   return html`<section class="band sec" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <div class="sh"><h2 id="about-title">About</h2></div>
+      <div class="sh"><h2 id="about-title">${T.ui.aboutTitle}</h2></div>
       <div class="about-grid">
         <div class="card c-story">
-          <p class="big">My work starts from questions about learning: how attention works, why some explanations are easier to follow than others, and what people need when a system is new to them.</p>
-          <p>I'm a master's student in Learning Design and Technology at Stanford's Graduate School of Education. Alongside it, I'm completing an M.Sc. in Neuroscience and Behavior at the University of São Paulo, where my dissertation studies selective attention in the design of digital tasks for learning trigonometry.</p>
-          <p>Since 2020, I've designed personalized English learning experiences for adults, one learner at a time. I build curricula around each person's goals and adapt activities and feedback as I learn what they need. That practice is where many of my design questions come from.</p>
-          <p>At the AI Tinkery, part of the Stanford Accelerator for Learning, I help students and educators explore generative AI tools hands-on.</p>
-          <p>Before this, I studied law and worked at a law firm, drafting contracts and legal filings and supporting privacy policies under Brazil's data protection law. That work made me pay attention to how people deal with dense, high-stakes information.</p>
+          <p class="big">${A.big}</p>
+          ${A.story.map((t, k) => html`<p key=${k}>${t}</p>`)}
         </div>
         <div class="card c-edu">
-          <h3>Education</h3>
-          <ul>
-            <li><b>M.S., Learning Design and Technology</b><span>Stanford University · expected 2027 · Lemann Fellow</span></li>
-            <li><b>M.Sc., Neuroscience and Behavior</b><span>University of São Paulo · since 2025</span></li>
-            <li><b>Bachelor of Laws</b><span>ESAMC University, Brazil · 2017 to 2021</span></li>
-          </ul>
-          <p class="lang">Portuguese (native) · English (C1) · Danish (basic)</p>
+          <h3>${A.eduTitle}</h3>
+          <ul>${A.edu.map(([b, s], k) => html`<li key=${k}><b>${b}</b><span>${s}</span></li>`)}</ul>
+          <p class="lang">${A.languages}</p>
         </div>
         <div class="card c-ways">
-          <h3>How I work</h3>
-          <ul>
-            <li><i style=${{ background: "var(--yellow)" }}></i><div><b>Understand people first</b><span>Needfinding before solutions. In Lynce, it changed who the product was for.</span></div></li>
-            <li><i style=${{ background: "var(--coral)" }}></i><div><b>Apply learning science</b><span>Attention, memory and cognitive load shape how I structure information and tasks.</span></div></li>
-            <li><i style=${{ background: "var(--pink)" }}></i><div><b>Pay attention to first contact</b><span>A new language, a legal document, an AI tool: I look at what people need when something is unfamiliar.</span></div></li>
-          </ul>
+          <h3>${A.waysTitle}</h3>
+          <ul>${A.ways.map(([b, s], k) => html`<li key=${k}><i style=${{ background: AREA_COLORS[k] }}></i><div><b>${b}</b><span>${s}</span></div></li>`)}</ul>
         </div>
       </div>
     </div>
@@ -593,13 +874,14 @@ function About() {
 }
 
 function Research() {
+  const { T } = useContext(Lang);
   return html`<section class="band sec" id="research" aria-labelledby="research-title">
     <div class="wrap">
-      <div class="sh"><h2 id="research-title">Research</h2></div>
+      <div class="sh"><h2 id="research-title">${T.ui.researchTitle}</h2></div>
       <div class="card rcard">
-        <p class="rintro">${RESEARCH_INTRO}</p>
+        <p class="rintro">${T.researchIntro}</p>
         <ol class="rlist">
-          ${RESEARCH.map((r, k) => html`<li key=${k}>
+          ${T.research.map((r, k) => html`<li key=${k}>
             <span class="when">${r.when}</span>
             <div><p class="t">${r.title}</p>${r.note && html`<p class="note">${r.note}</p>`}</div>
             <p class="st"><b>${r.status}</b>${r.venue}</p>
@@ -611,24 +893,25 @@ function Research() {
 }
 
 function Contact() {
+  const { T } = useContext(Lang);
   const [copied, setCopied] = useState("");
   const copy = async () => {
-    try { await navigator.clipboard.writeText(SITE.email); setCopied("Copied"); }
-    catch (e) { setCopied("Select to copy"); }
+    try { await navigator.clipboard.writeText(SITE.email); setCopied(T.ui.copied); }
+    catch (e) { setCopied(T.ui.copyFail); }
     setTimeout(() => setCopied(""), 2200);
   };
   return html`<section class="band sec" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="contact-card">
         <div>
-          <h2 id="contact-title">Let's <em>connect.</em></h2>
-          <p>I'm interested in conversations about learning, research and product design. Based in ${SITE.location}.</p>
+          <h2 id="contact-title">${T.ui.contact1} <em>${T.ui.contact2}</em></h2>
+          <p>${T.ui.contactText}</p>
         </div>
         <div class="clinks">
-          <div class="crow"><div><small>Email</small><a href=${"mailto:" + SITE.email}>${SITE.email}</a></div>
-            <button class="copy" onClick=${copy} aria-live="polite">${copied || "Copy"}</button></div>
+          <div class="crow"><div><small>${T.ui.email}</small><a href=${"mailto:" + SITE.email}>${SITE.email}</a></div>
+            <button class="copy" onClick=${copy} aria-live="polite">${copied || T.ui.copy}</button></div>
           <div class="crow"><div><small>LinkedIn</small><a href=${SITE.linkedin} target="_blank" rel="noopener">${SITE.linkedinLabel}</a></div></div>
-          ${SITE.resumeUrl && html`<div class="crow"><div><small>Resume</small><a href=${SITE.resumeUrl} target="_blank" rel="noopener">Download (PDF)</a></div></div>`}
+          ${SITE.resumeUrl && html`<div class="crow"><div><small>${T.ui.resume}</small><a href=${SITE.resumeUrl} target="_blank" rel="noopener">${T.ui.download}</a></div></div>`}
         </div>
       </div>
     </div>
@@ -636,9 +919,24 @@ function Contact() {
 }
 
 function App() {
+  const [lang, setLangState] = useState(initialLang);
   const [active, setActive] = useState(null);
   const [open, setOpen] = useState(null);
   const lastTrigger = useRef(null);
+  const T = TEXT[lang];
+  const P = projectsFor(T);
+
+  useEffect(() => { document.documentElement.lang = lang === "pt" ? "pt-BR" : "en"; }, [lang]);
+
+  const setLang = l => {
+    setLangState(l);
+    try { localStorage.setItem("lang", l); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (l === "pt") u.searchParams.set("lang", "pt"); else u.searchParams.delete("lang");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  };
 
   useEffect(() => {
     let raf = 0;
@@ -646,11 +944,11 @@ function App() {
       raf = 0;
       const line = innerHeight * 0.4;
       let cur = null;
-      for (const [id] of NAV) {
+      for (const id of NAV_IDS) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) cur = id;
       }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = NAV[NAV.length - 1][0];
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = NAV_IDS[NAV_IDS.length - 1];
       setActive(cur);
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
@@ -667,7 +965,7 @@ function App() {
     return () => removeEventListener("hashchange", fromHash);
   }, []);
 
-  const setHash = h => { try { history.replaceState(null, "", "#" + h); } catch (e) {} };
+  const setHash = h => { try { history.replaceState(null, "", location.pathname + location.search + "#" + h); } catch (e) {} };
   const openCase = (id, trigger) => { lastTrigger.current = trigger || null; setOpen(id); setHash(id); };
   const goCase = id => { setOpen(id); setHash(id); };
   const closeCase = () => {
@@ -676,9 +974,9 @@ function App() {
     if (t) setTimeout(() => t.focus({ preventScroll: true }), 0);
   };
 
-  return html`<${React.Fragment}>
-    <a class="skip" href="#work">Skip to selected work</a>
-    <${Top} active=${active} />
+  return html`<${Lang.Provider} value=${{ T, P }}>
+    <a class="skip" href="#work">${T.ui.skip}</a>
+    <${Top} active=${active} lang=${lang} setLang=${setLang} />
     <main>
       <${Hero} onOpen=${openCase} />
       <${Work} onOpen=${openCase} />
@@ -686,9 +984,9 @@ function App() {
       <${Research} />
       <${Contact} />
     </main>
-    <footer><div class="wrap"><span>© 2026 ${SITE.name}</span><a href="#top">Back to top ↑</a></div></footer>
+    <footer><div class="wrap"><span>© 2026 ${SITE.name}</span><a href="#top">${T.ui.backTop} ↑</a></div></footer>
     <${CaseStudy} id=${open} onClose=${closeCase} onGo=${goCase} />
-  </${React.Fragment}>`;
+  </${Lang.Provider}>`;
 }
 
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
